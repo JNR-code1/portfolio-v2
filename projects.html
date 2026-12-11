@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Jean Ramirez</title>
+  <meta name="description" content="Explore Jean Ramirez's projects in Web Development, Video Editing, and Graphic Design." />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Oswald:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            hero: ['"Archivo Black"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            surface: '#F8F9FA',
+            techgray: '#6B7280',
+            linegray: '#E5E7EB',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="projects.css" />
+</head>
+<body class="font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <!-- SUBTLE VECTOR CIRCUIT BOARD BACKGROUND -->
+  <div class="circuit-bg" aria-hidden="true">
+    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="var(--circuit-stroke)" stroke-width="1.2">
+        <!-- Top-Left Microchip & Traces -->
+        <rect x="110" y="95" width="44" height="44" rx="4" />
+        <path d="M122 95V75M132 95V75M142 95V75M122 139V159M132 139V159M142 139V159M110 107H90M110 117H90M110 127H90M154 107H174M154 117H174M154 127H174" />
+        <path d="M174 107H340L375 142H520" />
+        <path d="M174 117H325L360 152H470" />
+        <path d="M132 159V250L85 297V430" />
+        <path d="M142 159V235L210 303H310" />
+        <circle cx="520" cy="142" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="470" cy="152" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="310" cy="303" r="3.5" fill="var(--bg-primary)" />
+
+        <!-- Top-Right Microchip & Traces -->
+        <rect x="1220" y="130" width="52" height="52" rx="4" />
+        <path d="M1234 130V108M1246 130V108M1258 130V108M1234 182V204M1246 182V204M1258 182V204M1220 144H1198M1220 156H1198M1220 168H1198M1272 144H1294M1272 156H1294M1272 168H1294" />
+        <path d="M1198 144H1010L965 189H840" />
+        <path d="M1198 156H1025L980 201H890" />
+        <path d="M1246 204V360L1185 421V560" />
+        <path d="M1258 204V345L1330 417H1440" />
+        <circle cx="840" cy="189" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="890" cy="201" r="3.5" fill="var(--bg-primary)" />
+
+        <!-- Center-Left & Center-Right Node Lines -->
+        <path d="M0 540H140L195 595H350" />
+        <path d="M0 555H128L183 610H295" />
+        <circle cx="350" cy="595" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="295" cy="610" r="3.5" fill="var(--bg-primary)" />
+
+        <path d="M1440 490H1295L1240 545H1090" />
+        <circle cx="1090" cy="545" r="3.5" fill="var(--bg-primary)" />
+
+        <!-- Bottom-Center Microchip & Traces -->
+        <rect x="690" y="720" width="48" height="48" rx="4" />
+        <path d="M702 720V700M714 720V700M726 720V700M702 768V788M714 768V788M726 768V788M690 732H670M690 744H670M690 756H670M738 732H758M738 744H758M738 756H758" />
+        <path d="M670 732H510L465 687H340" />
+        <path d="M758 744H930L985 689H1140" />
+        <path d="M714 788V900" />
+        <circle cx="340" cy="687" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="1140" cy="689" r="3.5" fill="var(--bg-primary)" />
+
+        <!-- Bottom-Right Geometric Traces -->
+        <path d="M1440 780H1290L1235 835H1060" />
+        <circle cx="1060" cy="835" r="3.5" fill="var(--bg-primary)" />
+      </g>
+
+      <!-- Animated Glowing Circuit Pulses -->
+      <g fill="none">
+        <path class="circuit-pulse" pathLength="100" d="M174 107H340L375 142H520" style="--dur: 4.4s; --delay: -0.6s;" />
+        <path class="circuit-pulse" pathLength="100" d="M132 159V250L85 297V430" style="--dur: 5.2s; --delay: -2.4s;" />
+        <path class="circuit-pulse" pathLength="100" d="M142 159V235L210 303H310" style="--dur: 4.8s; --delay: -3.5s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1198 144H1010L965 189H840" style="--dur: 4.6s; --delay: -1.4s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1246 204V360L1185 421V560" style="--dur: 5.6s; --delay: -3.1s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1258 204V345L1330 417H1440" style="--dur: 4.9s; --delay: -0.9s;" />
+        <path class="circuit-pulse" pathLength="100" d="M0 540H140L195 595H350" style="--dur: 4.2s; --delay: -2.1s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1440 490H1295L1240 545H1090" style="--dur: 4.7s; --delay: -1.7s;" />
+        <path class="circuit-pulse" pathLength="100" d="M670 732H510L465 687H340" style="--dur: 5.0s; --delay: -2.9s;" />
+        <path class="circuit-pulse" pathLength="100" d="M758 744H930L985 689H1140" style="--dur: 4.5s; --delay: -0.4s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1440 780H1290L1235 835H1060" style="--dur: 5.4s; --delay: -3.8s;" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#09090B]/85 border-b border-gray-200 dark:border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="index.html#work" class="flex items-center gap-3 group focus:outline-none">
+        <img src="assets/logo-jnr.png" alt="JNR" class="h-8 sm:h-9 w-auto brand-logo transition-transform duration-200 group-hover:scale-105" />
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight leading-none">PORTFOLIO</span>
+          <span class="font-mono text-[10px] tracking-widest text-techgray uppercase">SYS // SHOWCASE</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-7 font-mono text-xs tracking-widest uppercase" aria-label="Main">
+        <a href="index.html#about" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">01. About</a>
+        <a href="index.html#services" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">02. Capabilities</a>
+        <a href="index.html#work" class="nav__link text-black dark:text-white font-bold transition-colors py-2">03. Works</a>
+        <a href="index.html#skills" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">04. Skills</a>
+        <a href="index.html#contact" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">05. Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle Color Theme"
+          title="Switch White / Dark Mode"
+          class="p-2.5 rounded-lg border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 text-obsidian dark:text-white hover:border-black dark:hover:border-white transition-colors"
+        >
+          <svg id="sunIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="index.html#work"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-xs font-medium tracking-wider uppercase whitespace-nowrap hover:opacity-90 transition-opacity"
+        >
+          &larr; Back to Portfolio
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open Navigation Menu"
+          class="lg:hidden p-2.5 rounded-lg border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#0A0A0C] px-4 py-4 space-y-2 font-mono text-xs uppercase tracking-widest">
+      <a href="index.html#about" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">01. About</a>
+      <a href="index.html#services" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">02. Capabilities</a>
+      <a href="index.html#work" class="block py-2.5 px-3 rounded-lg bg-gray-100 dark:bg-zinc-900 font-bold">03. Works</a>
+      <a href="index.html#skills" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">04. Skills</a>
+      <a href="index.html#contact" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">05. Contact</a>
+      <a href="index.html#work" class="block py-2.5 px-3 rounded-lg bg-obsidian dark:bg-white text-white dark:text-obsidian font-bold text-center">&larr; Back to Portfolio</a>
+    </div>
+  </header>
+
+<main id="top" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16">
+  <!-- MAIN CONTENT -->
+  <div class="stage">
+    <!-- PAGE HEADER & FILTER TOP BAR -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <span class="font-mono text-xs tracking-widest uppercase text-techgray block mb-2">SELECTED WORK // ARCHIVE</span>
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none">
+          ALL PROJECTS
+        </h1>
+      </div>
+
+      <div class="topbar">
+        <div class="topbar__left">
+          <div class="history-btns">
+            <a class="icon-btn" href="index.html#work" aria-label="Back to main portfolio" title="Back to Portfolio">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <button class="icon-btn" id="reset-filters" type="button" aria-label="Reset filter to all projects" title="Show All Projects">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <label class="search-box" aria-label="Search projects">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <input id="project-search" type="search" placeholder="Search projects, tools...">
+          </label>
+        </div>
+
+        <!-- CATEGORY FILTER -->
+        <div class="profile-filter" id="profile-filter">
+          <button class="filter-pill" id="profile-filter-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <svg class="filter-pill__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span id="active-filter-label">All Projects</span>
+            <svg class="profile-pill__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <ul class="profile-menu" id="profile-filter-menu" role="listbox" aria-label="Filter projects by category" hidden>
+            <li><button class="profile-option is-active" type="button" role="option" data-filter="all" aria-selected="true">All Projects</button></li>
+            <li><button class="profile-option" type="button" role="option" data-filter="web" aria-selected="false">Web Dev</button></li>
+            <li><button class="profile-option" type="button" role="option" data-filter="video" aria-selected="false">Video Editing</button></li>
+            <li><button class="profile-option" type="button" role="option" data-filter="graphics" aria-selected="false">Graphics</button></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <p class="empty-state" id="empty-state" hidden>No matching projects found. Try another search or switch the filter.</p>
+
+    <!-- ROW 1: WEB DEV (16:9 Coverflow + Expandable Grid) -->
+    <section class="shelf shelf--web" data-row="web" aria-labelledby="row-web-title">
+      <div class="shelf__head">
+        <div class="shelf__title-wrap">
+          <h2 id="row-web-title">Web Dev</h2>
+          <span class="shelf__ratio">16:9</span>
+          <span class="shelf__count">5 Projects</span>
+        </div>
+      </div>
+
+      <div class="coverflow-stage">
+        <button class="shelf-arrow shelf-arrow--prev" type="button" data-dir="-1" aria-label="Previous Web Dev project">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        <div class="coverflow">
+        <article class="cover-card cover-card--w1" data-category="web" data-search="product landing page html css responsive" data-project='{"title":"Product Landing Page","category":"Web Dev","status":"Completed","year":"2025","tools":"HTML5 • CSS3 • Figma","desc":"Clean conversion-focused landing page built with responsive CSS grid layouts, crisp typography, and smooth call-to-action sections.","image":"assets/project-web.png"}'>
+          <img class="cover-card__bg" src="assets/project-web.png" alt="Product Landing Page" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Product Landing</h3>
+            <p>Responsive web layout built for clean product storytelling and fast browsing.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW SITE</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--w2" data-category="web" data-search="pos inventory forecasting capstone banelo bake brew html css javascript postgresql linear regression" data-project='{"title":"POS &amp; Inventory Management System with Forecasting (Capstone)","category":"Web Dev","status":"Completed • Team of 4","year":"2026","tools":"HTML • CSS • JavaScript • PostgreSQL","desc":"A web and mobile system built for Banelo Bake and Brew, a small food business that tracked sales and inventory by hand. The web dashboard manages products, inventory, recipes and waste records, while the mobile app handles point of sale.","image":"assets/projects/banelo/dashboard-overview.png","contributions":["Worked mainly on the web dashboard for managing products, inventory, recipes and waste records","Designed the user interface","Contributed to the mobile ordering app","Helped plan the system through data flow diagrams (DFDs) and user stories"],"results":["Sales forecasting for beverages and pastries using Linear Regression, trained on 3,311 transactions across 407 days","Forecasting model reached a Mean Absolute Error of 1.06 units","Rated Very Acceptable (4.59 weighted mean) under ISO/IEC 25010:2011"],"gallery":[{"label":"Web Dashboard","src":"assets/projects/banelo/dashboard-overview.png"},{"label":"Sales Forecast","src":"assets/projects/banelo/sales-forecast.png"},{"label":"Inventory List","src":"assets/projects/banelo/inventory-list.png"},{"label":"Waste Records","src":"assets/projects/banelo/waste-tracking.png"},{"label":"Mobile POS","src":"assets/projects/banelo/mobile-pos.png"}]}'>
+          <img class="cover-card__bg" src="assets/projects/banelo/dashboard-overview.png" alt="Banelo Bake and Brew POS and Inventory Dashboard" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Banelo POS &amp; Inventory</h3>
+            <p>Web dashboard, sales forecasting, inventory, waste tracking &amp; mobile POS.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW SYSTEM</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--w3" data-category="web" data-search="hris human resource information system react vite tailwind router axios recharts jspdf postman jwt" data-project='{"title":"HRIS (Human Resource Information System)","category":"Web Dev","status":"Completed","year":"2026","tools":"React • Vite • Tailwind CSS • React Router • Axios • Recharts • jsPDF","desc":"A web-based HR system with separate admin and employee portals. Built analytics, performance management with live KPI preview, employee engagement features, and JWT-authenticated admin API routes.","image":"assets/projects/hris/employee-performance-kpi.png","contributions":["Built an analytics dashboard showing headcount, absenteeism, leave usage, overtime cost and turnover","Developed performance management for goals, KPIs and evaluations, with live KPI progress preview","Built the employee performance page from scratch","Created announcements, feedback, surveys, and recognition with PDF certificates","Built admin API routes for departments, positions, events, documents and reports, tested in Postman with JWT authentication"],"gallery":[{"label":"Employee KPI","src":"assets/projects/hris/employee-performance-kpi.png"},{"label":"Admin Analytics","src":"assets/projects/hris/admin-analytics.png"},{"label":"Update KPI Modal","src":"assets/projects/hris/admin-performance-update-kpi.png"},{"label":"PDF Certificate","src":"assets/projects/hris/employee-recognition-certificate.png"},{"label":"Employee Surveys","src":"assets/projects/hris/employee-surveys.png"}]}'>
+          <img class="cover-card__bg" src="assets/projects/hris/employee-performance-kpi.png" alt="HRIS Web Application" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>HRIS Web System</h3>
+            <p>Admin &amp; employee portals for analytics, KPI tracking, surveys &amp; PDF certificates.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW SYSTEM</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--w4" data-category="web" data-search="interactive ui components javascript dom" data-project='{"title":"Interactive UI Kit","category":"Web Dev","status":"Ongoing","year":"2026","tools":"HTML5 • CSS3 • JavaScript","desc":"Reusable modular cards, filters, modals, and smooth navigation patterns built with vanilla JavaScript.","image":"assets/project-web.png"}'>
+          <img class="cover-card__bg" src="assets/project-web.png" alt="Interactive UI Kit" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Interactive UI Kit</h3>
+            <p>Modular vanilla JS components for filters, dropdowns, and dynamic previews.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW SITE</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--w5" data-category="web" data-search="business showcase website responsive html css" data-project='{"title":"Small Business Website","category":"Web Dev","status":"Completed","year":"2025","tools":"HTML5 • CSS3 • GitHub","desc":"Mobile-friendly storefront and inquiry website crafted to highlight services and contact channels.","image":"assets/project-web.png"}'>
+          <img class="cover-card__bg" src="assets/project-web.png" alt="Small Business Website" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Business Showcase</h3>
+            <p>Mobile-first service website built for clear navigation and client inquiries.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW SITE</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+        <button class="shelf-arrow shelf-arrow--next" type="button" data-dir="1" aria-label="Next Web Dev project">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="shelf__grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" hidden></div>
+
+      <div class="shelf__footer">
+        <button class="shelf-expand-btn" type="button" aria-expanded="false">EXPAND</button>
+      </div>
+    </section>
+
+    <!-- ROW 2: VIDEO EDITING (9:16 Coverflow) -->
+    <section class="shelf shelf--video" data-row="video" aria-labelledby="row-video-title">
+      <div class="shelf__head">
+        <div class="shelf__title-wrap">
+          <h2 id="row-video-title">Video Editing</h2>
+          <span class="shelf__ratio">9:16</span>
+          <span class="shelf__count">5 Projects</span>
+        </div>
+        <div class="shelf__nav">
+          <button class="shelf-arrow" type="button" data-dir="-1" aria-label="Previous Video Editing project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="shelf-arrow" type="button" data-dir="1" aria-label="Next Video Editing project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="coverflow">
+        <article class="cover-card cover-card--v1" data-category="video" data-search="tiktok reels short form capcut vmake" data-project='{"title":"Short-Form Social Reels","category":"Video Editing","status":"Completed","year":"2026","tools":"CapCut • Vmake","desc":"Fast-paced vertical edits with beat-synced cuts, dynamic captions, and retention-focused hooks.","image":"assets/project-video.png"}'>
+          <img class="cover-card__bg" src="assets/project-video.png" alt="Short-Form Social Reels" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+          <div class="cover-card__content">
+            <h3>Social Reels</h3>
+            <p>Beat-synced vertical edits with kinetic captions.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">WATCH</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--v2" data-category="video" data-search="ai presenter avatar heygen elevenlabs voiceover" data-project='{"title":"AI Voice & Avatar Promo","category":"Video Editing","status":"Completed","year":"2026","tools":"HeyGen • ElevenLabs • CapCut","desc":"Explainer and promotional videos pairing natural AI voice synthesis with polished motion overlays.","image":"assets/project-video.png"}'>
+          <img class="cover-card__bg" src="assets/project-video.png" alt="AI Voice & Avatar Promo" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+          <div class="cover-card__content">
+            <h3>AI Promo Edit</h3>
+            <p>AI voiceover &amp; avatar storytelling cut.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">WATCH</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--v3" data-category="video" data-search="creator brand reel capcut elevenlabs higgsfield" data-project='{"title":"Creator Brand Reel","category":"Video Editing","status":"Ongoing","year":"2026","tools":"CapCut • Higgsfield • ElevenLabs","desc":"Flagship vertical showreel highlighting transitions, sound design, and visual pacing.","image":"assets/project-video.png"}'>
+          <img class="cover-card__bg" src="assets/project-video.png" alt="Creator Brand Reel" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+          <div class="cover-card__content">
+            <h3>Creator Reel</h3>
+            <p>Vertical showreel with smooth transitions &amp; audio polish.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">WATCH</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--v4" data-category="video" data-search="cinematic higgsfield visual storytelling" data-project='{"title":"Cinematic Concept Cut","category":"Video Editing","status":"Ongoing","year":"2026","tools":"Higgsfield • CapCut","desc":"Experimental visual storytelling combining AI-generated motion shots with atmospheric color grading.","image":"assets/project-video.png"}'>
+          <img class="cover-card__bg" src="assets/project-video.png" alt="Cinematic Concept Cut" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+          <div class="cover-card__content">
+            <h3>Cinematic Cut</h3>
+            <p>Atmospheric motion shots and moody grading.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">WATCH</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--v5" data-category="video" data-search="youtube shorts highlight storytelling capcut vmake" data-project='{"title":"Shorts Highlight Edit","category":"Video Editing","status":"Completed","year":"2025","tools":"CapCut • Vmake","desc":"Punchy vertical highlight clips edited with clean B-roll pacing and sound effects.","image":"assets/project-video.png"}'>
+          <img class="cover-card__bg" src="assets/project-video.png" alt="Shorts Highlight Edit" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+          <div class="cover-card__content">
+            <h3>Shorts Highlight</h3>
+            <p>Fast-paced B-roll cuts for short-form feeds.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">WATCH</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROW 3: GRAPHICS (4:5 Coverflow) -->
+    <section class="shelf shelf--graphics" data-row="graphics" aria-labelledby="row-graphics-title">
+      <div class="shelf__head">
+        <div class="shelf__title-wrap">
+          <h2 id="row-graphics-title">Graphics</h2>
+          <span class="shelf__ratio">4:5</span>
+          <span class="shelf__count">5 Projects</span>
+        </div>
+        <div class="shelf__nav">
+          <button class="shelf-arrow" type="button" data-dir="-1" aria-label="Previous Graphics project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="shelf-arrow" type="button" data-dir="1" aria-label="Next Graphics project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="coverflow">
+        <article class="cover-card cover-card--g1" data-category="graphics" data-search="social media carousel instagram graphics canva" data-project='{"title":"Social Carousel Pack","category":"Graphics","status":"Completed","year":"2026","tools":"Canva • Figma","desc":"Scroll-stopping Instagram and Facebook carousel templates designed for consistent visual branding.","image":"assets/project-graphics.png"}'>
+          <img class="cover-card__bg" src="assets/project-graphics.png" alt="Social Carousel Pack" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Social Carousels</h3>
+            <p>Cohesive multi-slide templates for social campaigns.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW ART</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--g2" data-category="graphics" data-search="ui prototype wireframe mockup figma" data-project='{"title":"Web & App UI Mockups","category":"Graphics","status":"Completed","year":"2025","tools":"Figma","desc":"High-fidelity interface prototypes and component libraries designed before front-end implementation.","image":"assets/project-graphics.png"}'>
+          <img class="cover-card__bg" src="assets/project-graphics.png" alt="Web & App UI Mockups" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>UI Mockups</h3>
+            <p>Clean wireframes and polished Figma prototypes.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW ART</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--g3" data-category="graphics" data-search="brand identity logo poster figma canva" data-project='{"title":"Brand Identity & Posters","category":"Graphics","status":"Completed","year":"2026","tools":"Figma • Canva","desc":"Custom typography, color systems, and promotional poster layouts crafted for digital campaigns.","image":"assets/project-graphics.png"}'>
+          <img class="cover-card__bg" src="assets/project-graphics.png" alt="Brand Identity & Posters" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Brand Posters</h3>
+            <p>Bold poster compositions and expressive typography.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW ART</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--g4" data-category="graphics" data-search="youtube thumbnail cover art graphics canva" data-project='{"title":"Thumbnail & Cover Art","category":"Graphics","status":"Completed","year":"2026","tools":"Canva • Figma","desc":"High-contrast video thumbnails and channel banner visuals built to stand out in feeds.","image":"assets/project-graphics.png"}'>
+          <img class="cover-card__bg" src="assets/project-graphics.png" alt="Thumbnail & Cover Art" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Cover &amp; Thumbnails</h3>
+            <p>High-contrast feed artwork and creator banners.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW ART</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--g5" data-category="graphics" data-search="event flyer poster print digital graphics canva" data-project='{"title":"Event & Merch Flyers","category":"Graphics","status":"Upcoming","year":"2026","tools":"Canva • Figma","desc":"Promotional event flyers and merchandise graphics combining neon accents with clean hierarchy.","image":"assets/project-graphics.png"}'>
+          <img class="cover-card__bg" src="assets/project-graphics.png" alt="Event & Merch Flyers" onerror="this.remove()">
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Event Flyers</h3>
+            <p>Vibrant campaign posters for digital &amp; print.</p>
+            <div class="cover-card__actions">
+              <span class="cover-card__cta">VIEW ART</span>
+              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="relative z-10 border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#09090B]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-techgray">
+    <div class="flex items-center gap-3">
+      <img src="assets/logo-jnr.png" alt="JNR" class="h-6 w-auto brand-logo" />
+      <span>&copy; <span id="year">2026</span> Jean Noreen E. Ramirez</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <span>CREATE &bull; EDIT &bull; DESIGN</span>
+      <a href="#top" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-zinc-800 text-obsidian dark:text-white hover:border-obsidian dark:hover:border-white transition-colors">
+        TOP &uarr;
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- PROJECT PREVIEW MODAL -->
+<div class="modal" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal__backdrop" data-close-modal></div>
+  <div class="modal__card">
+    <div class="modal__head">
+      <span class="font-mono text-xs font-bold uppercase tracking-widest text-techgray">SHOWCASE // PREVIEW</span>
+      <button class="modal__close" type="button" data-close-modal aria-label="Close preview">ESC / CLOSE &times;</button>
+    </div>
+    <div class="modal__scroll">
+      <div class="modal__media">
+        <img id="modal-img" src="assets/project-web.png" alt="" onerror="this.style.display='none'">
+      </div>
+      <div class="modal__body">
+        <div class="modal__gallery" id="modal-gallery" hidden></div>
+        <div class="modal__tags">
+          <span class="modal__badge" id="modal-category">Web Dev</span>
+          <span class="modal__status" id="modal-status">Completed</span>
+        </div>
+        <h2 id="modal-title">Project Title</h2>
+        <p class="modal__tools" id="modal-tools"></p>
+        <p class="modal__desc" id="modal-desc"></p>
+        <ul class="modal__contribs" id="modal-contribs" hidden></ul>
+        <div class="modal__actions">
+          <a class="btn-watch" href="index.html#contact">Inquire About This</a>
+          <button class="btn-secondary" type="button" data-close-modal>Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="projects.js"></script>
+</body>
+</html>

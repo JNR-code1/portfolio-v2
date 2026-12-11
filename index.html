@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jean Ramirez // Web Developer &bull; Video Editor &bull; Graphics</title>
+  <meta name="description" content="Portfolio of Jean Noreen E. Ramirez, an aspiring multimedia creator and web developer from Pulilan, Bulacan." />
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Oswald:wght@600;700&amp;display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Oswald', 'sans-serif'],
+            hero: ['"Archivo Black"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0A0A0A',
+            surface: '#F8F9FA',
+            techgray: '#6B7280',
+            linegray: '#E5E7EB',
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <!-- INTRO SPLASH -->
+  <div class="intro-splash" id="intro-splash" aria-hidden="true">
+    <div class="intro-splash__inner">
+      <img class="intro-splash__logo" src="assets/logo-jnr.png" alt="JNR" />
+      <span class="intro-splash__bar"></span>
+    </div>
+  </div>
+
+  <!-- SUBTLE VECTOR CIRCUIT BOARD BACKGROUND -->
+  <div class="circuit-bg" aria-hidden="true">
+    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="var(--circuit-stroke)" stroke-width="1.2">
+        <!-- Top-Left Microchip & Traces -->
+        <rect x="110" y="95" width="44" height="44" rx="4" />
+        <path d="M122 95V75M132 95V75M142 95V75M122 139V159M132 139V159M142 139V159M110 107H90M110 117H90M110 127H90M154 107H174M154 117H174M154 127H174" />
+        <path d="M174 107H340L375 142H520" />
+        <path d="M174 117H325L360 152H470" />
+        <path d="M132 159V250L85 297V430" />
+        <path d="M142 159V235L210 303H310" />
+        <circle cx="520" cy="142" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="470" cy="152" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="310" cy="303" r="3.5" fill="var(--bg-primary)" />
+
+        <!-- Top-Right Microchip & Traces -->
+        <rect x="1220" y="130" width="52" height="52" rx="4" />
+        <path d="M1234 130V108M1246 130V108M1258 130V108M1234 182V204M1246 182V204M1258 182V204M1220 144H1198M1220 156H1198M1220 168H1198M1272 144H1294M1272 156H1294M1272 168H1294" />
+        <path d="M1198 144H1010L965 189H840" />
+        <path d="M1198 156H1025L980 201H890" />
+        <path d="M1246 204V360L1185 421V560" />
+        <path d="M1258 204V345L1330 417H1440" />
+        <circle cx="840" cy="189" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="890" cy="201" r="3.5" fill="var(--bg-primary)" />
+
+        <!-- Center-Left & Center-Right Node Lines -->
+        <path d="M0 540H140L195 595H350" />
+        <path d="M0 555H128L183 610H295" />
+        <circle cx="350" cy="595" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="295" cy="610" r="3.5" fill="var(--bg-primary)" />
+
+        <path d="M1440 490H1295L1240 545H1090" />
+        <circle cx="1090" cy="545" r="3.5" fill="var(--bg-primary)" />
+
+        <!-- Bottom-Center Microchip & Traces -->
+        <rect x="690" y="720" width="48" height="48" rx="4" />
+        <path d="M702 720V700M714 720V700M726 720V700M702 768V788M714 768V788M726 768V788M690 732H670M690 744H670M690 756H670M738 732H758M738 744H758M738 756H758" />
+        <path d="M670 732H510L465 687H340" />
+        <path d="M758 744H930L985 689H1140" />
+        <path d="M714 788V900" />
+        <circle cx="340" cy="687" r="3.5" fill="var(--bg-primary)" />
+        <circle cx="1140" cy="689" r="3.5" fill="var(--bg-primary)" />
+
+        <!-- Bottom-Right Geometric Traces -->
+        <path d="M1440 780H1290L1235 835H1060" />
+        <circle cx="1060" cy="835" r="3.5" fill="var(--bg-primary)" />
+      </g>
+
+      <!-- Animated Glowing Circuit Pulses (Top, Middle, Lower Regions) -->
+      <g fill="none">
+        <path class="circuit-pulse" pathLength="100" d="M174 107H340L375 142H520" style="--dur: 4.4s; --delay: -0.6s;" />
+        <path class="circuit-pulse" pathLength="100" d="M132 159V250L85 297V430" style="--dur: 5.2s; --delay: -2.4s;" />
+        <path class="circuit-pulse" pathLength="100" d="M142 159V235L210 303H310" style="--dur: 4.8s; --delay: -3.5s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1198 144H1010L965 189H840" style="--dur: 4.6s; --delay: -1.4s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1246 204V360L1185 421V560" style="--dur: 5.6s; --delay: -3.1s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1258 204V345L1330 417H1440" style="--dur: 4.9s; --delay: -0.9s;" />
+        <path class="circuit-pulse" pathLength="100" d="M0 540H140L195 595H350" style="--dur: 4.2s; --delay: -2.1s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1440 490H1295L1240 545H1090" style="--dur: 4.7s; --delay: -1.7s;" />
+        <path class="circuit-pulse" pathLength="100" d="M670 732H510L465 687H340" style="--dur: 5.0s; --delay: -2.9s;" />
+        <path class="circuit-pulse" pathLength="100" d="M758 744H930L985 689H1140" style="--dur: 4.5s; --delay: -0.4s;" />
+        <path class="circuit-pulse" pathLength="100" d="M1440 780H1290L1235 835H1060" style="--dur: 5.4s; --delay: -3.8s;" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-[#09090B]/85 border-b border-gray-200 dark:border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Monogram Logo -->
+      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+        <img src="assets/logo-jnr.png" alt="JNR" class="h-8 sm:h-9 w-auto brand-logo transition-transform duration-200 group-hover:scale-105" />
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg sm:text-xl tracking-tight leading-none">PORTFOLIO</span>
+          <span class="font-mono text-[10px] tracking-widest text-techgray uppercase">SYS // 2026</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 font-mono text-xs tracking-widest uppercase" aria-label="Main">
+        <a href="#about" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">01. About</a>
+        <a href="#services" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">02. Capabilities</a>
+        <a href="#work" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">03. Works</a>
+        <a href="#skills" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">04. Skills</a>
+        <a href="#contact" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">05. Contact</a>
+      </nav>
+
+      <!-- Right Controls: Mode Toggle + Download CV + Mobile Menu -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="themeToggle"
+          type="button"
+          aria-label="Toggle Color Theme"
+          title="Switch White / Dark Mode"
+          class="p-2.5 rounded-lg border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 text-obsidian dark:text-white hover:border-black dark:hover:border-white transition-colors"
+        >
+          <svg id="sunIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="assets/Jean-Ramirez-CV.pdf"
+          download
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-xs font-medium tracking-wider uppercase hover:opacity-90 transition-opacity"
+        >
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Download CV
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open Navigation Menu"
+          class="md:hidden p-2.5 rounded-lg border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#0A0A0C] px-4 py-4 space-y-2 font-mono text-xs uppercase tracking-widest">
+      <a href="#about" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">01. About</a>
+      <a href="#services" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">02. Capabilities</a>
+      <a href="#work" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">03. Works</a>
+      <a href="#skills" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">04. Skills</a>
+      <a href="#contact" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">05. Contact</a>
+      <a href="assets/Jean-Ramirez-CV.pdf" download class="block py-2.5 px-3 rounded-lg bg-obsidian dark:bg-white text-white dark:text-obsidian font-bold text-center">Download CV</a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT WRAPPER -->
+  <main id="top" class="relative z-10">
+
+    <!-- 1. HERO SECTION (Compact Circuit Aesthetic + Hand-as-"O" Alignment) -->
+    <section class="relative w-full bg-white/65 dark:bg-[#09090B]/70 border-b border-black dark:border-zinc-800 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="hero-stage">
+
+          <!-- Left Display Typography -->
+          <div class="hero-copy pointer-events-none select-none">
+            <h1 class="hero-wordmark font-hero font-black uppercase text-black dark:text-white">
+              PORTFOLI<span class="md:hidden">O</span>
+            </h1>
+
+            <div class="hero-sub">
+              <div class="flex flex-wrap items-center gap-2 sm:gap-3 font-mono text-[10px] sm:text-xs font-bold tracking-[0.2em] uppercase text-black dark:text-gray-200">
+                <span>WEB DEVELOPER</span>
+                <span class="text-gray-400">&bull;</span>
+                <span>VIDEO EDITOR</span>
+                <span class="text-gray-400">&bull;</span>
+                <span>GRAPHICS</span>
+              </div>
+              <div class="mt-2 h-[2px] w-full bg-black dark:bg-white"></div>
+              <p class="mt-2 font-sans italic font-medium text-[11px] sm:text-xs tracking-[0.08em] uppercase text-gray-700 dark:text-gray-300">
+                TURNING IDEAS INTO DIGITAL EXPERIENCES.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right Side Transparent Cutout Portrait (Hand Circle Forms "O") -->
+          <div class="hero-portrait pointer-events-none">
+            <img
+              src="assets/hero-face.webp"
+              alt="Jean Ramirez forming the O in PORTFOLIO"
+              class="w-full h-auto block object-contain object-bottom hero-portrait-blend"
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ABOUT / INTRO SECTION -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Column: Intro Typography, Bio, Buttons & Metadata Spec Bar -->
+        <div class="lg:col-span-6 space-y-6 sm:space-y-7">
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900/90 font-mono text-[11px] sm:text-xs tracking-widest uppercase text-techgray">
+            <span class="w-2 h-2 rounded-full bg-obsidian dark:bg-white"></span>
+            <span>MULTIMEDIA CREATOR // 2026</span>
+          </div>
+
+          <div class="pt-1">
+            <p class="font-hero font-black uppercase tracking-tight text-2xl sm:text-3xl md:text-4xl text-obsidian dark:text-white leading-none mb-1.5">
+              HI, I'M
+            </p>
+            <h2 class="font-hero font-black uppercase tracking-[-0.03em] leading-[0.88] text-[4.5rem] sm:text-[6rem] xl:text-[7.25rem] text-obsidian dark:text-white select-none">
+              JEAN
+            </h2>
+          </div>
+
+          <p class="max-w-lg text-base sm:text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
+            I'm Jean Noreen E. Ramirez, an Information System graduate from Pulilan, Bulacan. I build responsive websites, craft engaging video edits, and design bold visual identities.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 sm:gap-4 pt-1">
+            <a
+              href="#work"
+              class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-xs sm:text-sm font-bold tracking-wider uppercase hover:opacity-90 transition-all shadow-sm"
+            >
+              <span>VIEW PROJECTS</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+
+            <a
+              href="#contact"
+              class="inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-xl border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-obsidian dark:text-white font-mono text-xs sm:text-sm font-bold tracking-wider uppercase hover:border-obsidian dark:hover:border-white transition-all"
+            >
+              <span>GET IN TOUCH</span>
+            </a>
+          </div>
+
+          <div class="pt-5 sm:pt-6 border-t border-gray-200 dark:border-zinc-800 grid grid-cols-3 gap-4 max-w-lg font-mono">
+            <div>
+              <span class="block text-[10px] sm:text-xs text-techgray uppercase tracking-wider">EDUCATION</span>
+              <span class="text-xs sm:text-sm font-bold mt-1 block">BS INFO SYSTEMS</span>
+            </div>
+            <div>
+              <span class="block text-[10px] sm:text-xs text-techgray uppercase tracking-wider">AVAILABILITY</span>
+              <span class="text-xs sm:text-sm font-bold mt-1 block text-emerald-600 dark:text-emerald-400">OPEN FOR WORK</span>
+            </div>
+            <div>
+              <span class="block text-[10px] sm:text-xs text-techgray uppercase tracking-wider">LOCATION</span>
+              <span class="text-xs sm:text-sm font-bold mt-1 block">PULILAN, BULACAN</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Framed Minimalist Technical Viewfinder Card -->
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-md lg:max-w-lg">
+            <div class="hidden sm:block absolute -top-5 -left-5 w-28 h-12 diagonal-accent opacity-80 pointer-events-none"></div>
+            <div class="hidden sm:block absolute -bottom-5 -right-5 w-32 h-14 diagonal-accent opacity-80 pointer-events-none"></div>
+
+            <div class="relative rounded-2xl border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 p-3.5 sm:p-5 shadow-sm overflow-hidden">
+              <div class="flex items-center justify-between px-2 pb-3.5 font-mono text-[11px] text-techgray uppercase tracking-widest border-b border-gray-200 dark:border-zinc-800">
+                <span>ID // JNR_CREATIVE</span>
+                <span>#DREAMCREATEINSPIRE</span>
+              </div>
+
+              <div class="relative mt-3.5 rounded-xl overflow-hidden bg-white dark:bg-zinc-950 aspect-[4/4.15] flex flex-col items-center justify-center border border-gray-100 dark:border-zinc-800/80 p-6 group">
+                <div class="absolute top-3.5 left-3.5 w-4 h-4 border-t-2 border-l-2 border-obsidian dark:border-white z-20"></div>
+                <div class="absolute top-3.5 right-3.5 w-4 h-4 border-t-2 border-r-2 border-obsidian dark:border-white z-20"></div>
+                <div class="absolute bottom-3.5 left-3.5 w-4 h-4 border-b-2 border-l-2 border-obsidian dark:border-white z-20"></div>
+                <div class="absolute bottom-3.5 right-3.5 w-4 h-4 border-b-2 border-r-2 border-obsidian dark:border-white z-20"></div>
+
+                <div class="relative z-10 text-center space-y-3 my-auto">
+                  <img src="assets/logo-jnr.png" alt="JNR Logo" class="h-12 w-auto mx-auto mb-2 brand-logo" />
+                  <span class="inline-block font-mono text-[10px] tracking-[0.25em] uppercase text-techgray">
+                    MULTIDISCIPLINARY SYSTEM
+                  </span>
+                  <h3 class="font-sans font-extrabold text-xl sm:text-2xl tracking-tight uppercase text-obsidian dark:text-white">
+                    JEAN RAMIREZ
+                  </h3>
+                  <div class="flex flex-wrap items-center justify-center gap-2 pt-2 font-mono text-[11px]">
+                    <a href="#services" class="px-2.5 py-1 rounded-md border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 hover:border-obsidian dark:hover:border-white transition-colors">
+                      01. WEB DEV
+                    </a>
+                    <a href="#services" class="px-2.5 py-1 rounded-md border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 hover:border-obsidian dark:hover:border-white transition-colors">
+                      02. VIDEO EDIT
+                    </a>
+                    <a href="#services" class="px-2.5 py-1 rounded-md border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 hover:border-obsidian dark:hover:border-white transition-colors">
+                      03. GRAPHICS
+                    </a>
+                  </div>
+                </div>
+
+                <div class="w-full mt-auto z-20 flex flex-wrap justify-between items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-gray-200 dark:border-zinc-800 font-mono text-[10px] sm:text-[11px] font-semibold uppercase">
+                  <span class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-obsidian dark:bg-white"></span>
+                    CREATE // EDIT // DESIGN
+                  </span>
+                  <span class="text-techgray">VER 2.6</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
+    </div>
+
+    <!-- 3. CAPABILITIES / SERVICES SECTION -->
+    <section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
+        <div>
+          <span class="font-mono text-xs tracking-widest uppercase text-techgray block mb-2">WHAT I DO // CAPABILITIES</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none">
+            CORE DISCIPLINES
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-techgray max-w-sm uppercase tracking-wider">
+          FULL-SPECTRUM DIGITAL EXECUTION FROM CLEAN CODE TO VIDEO STORYTELLING &amp; GRAPHICS.
+        </p>
+      </div>
+
+      <div class="disciplines-grid">
+        <!-- CARD 01: WEB DEVELOPMENT -->
+        <article class="tech-card">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700">
+                01 / WEB DEV
+              </span>
+              <div class="w-11 h-11 rounded-xl bg-obsidian dark:bg-white text-white dark:text-obsidian flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="16 18 22 12 16 6"></polyline>
+                  <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-3">WEB DEVELOPMENT</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+              Building functional, responsive, and user-friendly websites and web applications with clean modern code.
+            </p>
+            <ul class="capability-list text-gray-700 dark:text-gray-300 font-medium">
+              <li class="capability-item"><span class="capability-dot"></span><span>Responsive Frontend Layouts &amp; Clean Semantics</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Interactive UI Components &amp; DOM Logic</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>API Testing &amp; Version Control Workflow</span></li>
+            </ul>
+          </div>
+          <div class="pt-5 border-t border-gray-200 dark:border-zinc-800">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-techgray mb-3">TECH STACK</span>
+            <div class="stack-pills-wrap">
+              <span class="stack-pill">React</span>
+              <span class="stack-pill">Vite</span>
+              <span class="stack-pill">Tailwind CSS</span>
+              <span class="stack-pill">JavaScript</span>
+              <span class="stack-pill">Axios / Recharts</span>
+              <span class="stack-pill">Postman</span>
+              <span class="stack-pill">Git / GitHub</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 02: VIDEO EDITING -->
+        <article class="tech-card">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700">
+                02 / VIDEO EDIT
+              </span>
+              <div class="w-11 h-11 rounded-xl bg-obsidian dark:bg-white text-white dark:text-obsidian flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <polygon points="10 9 15 12 10 15 10 9" fill="currentColor"></polygon>
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-3">VIDEO EDITING</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+              Bringing ideas to life through digital content, visual storytelling, crisp pacing, and AI-enhanced video workflows.
+            </p>
+            <ul class="capability-list text-gray-700 dark:text-gray-300 font-medium">
+              <li class="capability-item"><span class="capability-dot"></span><span>Short-Form Reels, TikTok &amp; Social Cuts</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>AI Voiceovers, Avatars &amp; Motion Shots</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Kinetic Captions, Transitions &amp; Pacing</span></li>
+            </ul>
+          </div>
+          <div class="pt-5 border-t border-gray-200 dark:border-zinc-800">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-techgray mb-3">SOFTWARE STACK</span>
+            <div class="stack-pills-wrap">
+              <span class="stack-pill">CapCut</span>
+              <span class="stack-pill">Higgsfield</span>
+              <span class="stack-pill">ElevenLabs</span>
+              <span class="stack-pill">HeyGen</span>
+              <span class="stack-pill">Vmake</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 03: GRAPHIC DESIGN -->
+        <article class="tech-card">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700">
+                03 / GRAPHICS
+              </span>
+              <div class="w-11 h-11 rounded-xl bg-obsidian dark:bg-white text-white dark:text-obsidian flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                  <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                  <path d="M2 2l7.586 7.586"></path>
+                  <circle cx="11" cy="11" r="2"></circle>
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight mb-3">GRAPHIC DESIGN</h3>
+            <p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mb-6">
+              Creating eye-catching visuals, branding materials, social media graphics, and high-fidelity UI prototypes.
+            </p>
+            <ul class="capability-list text-gray-700 dark:text-gray-300 font-medium">
+              <li class="capability-item"><span class="capability-dot"></span><span>Branding Visuals, Posters &amp; Flyers</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Social Carousels &amp; Video Thumbnails</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Wireframes &amp; Interactive UI Mockups</span></li>
+            </ul>
+          </div>
+          <div class="pt-5 border-t border-gray-200 dark:border-zinc-800">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-techgray mb-3">SOFTWARE STACK</span>
+            <div class="stack-pills-wrap">
+              <span class="stack-pill">Figma</span>
+              <span class="stack-pill">Canva</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
+    </div>
+
+    <!-- 4. FEATURED PROJECTS SECTION -->
+    <section id="work" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <span id="projects" class="block" aria-hidden="true"></span>
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div>
+          <span class="font-mono text-xs tracking-widest uppercase text-techgray block mb-2">SELECTED WORK // CASE STUDIES</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none">
+            FEATURED PROJECTS
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <div id="filterControls" class="flex flex-wrap gap-2 font-mono text-xs uppercase tracking-wider">
+            <button type="button" data-filter="all" aria-pressed="true" class="filter-btn active px-4 py-2.5 rounded-lg bg-obsidian dark:bg-white text-white dark:text-obsidian font-bold border border-obsidian dark:border-white transition-all">
+              ALL (03)
+            </button>
+            <button type="button" data-filter="web-dev" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-lg bg-surface dark:bg-zinc-900 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-zinc-800 hover:border-obsidian dark:hover:border-white transition-all">
+              WEB DEV
+            </button>
+            <button type="button" data-filter="video-editing" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-lg bg-surface dark:bg-zinc-900 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-zinc-800 hover:border-obsidian dark:hover:border-white transition-all">
+              VIDEO EDITING
+            </button>
+            <button type="button" data-filter="graphics" aria-pressed="false" class="filter-btn px-4 py-2.5 rounded-lg bg-surface dark:bg-zinc-900 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-zinc-800 hover:border-obsidian dark:hover:border-white transition-all">
+              GRAPHICS
+            </button>
+          </div>
+          <a href="projects.html" class="px-4 py-2.5 rounded-lg border border-obsidian dark:border-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-obsidian hover:text-white dark:hover:bg-white dark:hover:text-obsidian transition-colors">
+            VIEW ALL PROJECTS &rarr;
+          </a>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"></div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
+    </div>
+
+    <!-- 5. SKILLS & TOOLS SECTION -->
+    <section id="skills" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div>
+          <span class="font-mono text-xs tracking-widest uppercase text-techgray block mb-2">TECH STACK // ARSENAL</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none">
+            SKILLS &amp; TOOLS
+          </h2>
+        </div>
+
+        <div class="skill-dropdown" id="skill-dropdown">
+          <button class="skill-dropdown__btn" id="skill-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false">
+            <span class="skill-dropdown__label">All</span>
+            <svg class="skill-dropdown__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <ul class="skill-dropdown__menu" id="skill-dropdown-menu" role="listbox" aria-label="Filter skills by category" hidden>
+            <li><button class="skill-filter is-active" type="button" role="option" data-filter="all" aria-selected="true">All</button></li>
+            <li><button class="skill-filter" type="button" role="option" data-filter="web" aria-selected="false">Web Dev</button></li>
+            <li><button class="skill-filter" type="button" role="option" data-filter="video" aria-selected="false">Video Editing</button></li>
+            <li><button class="skill-filter" type="button" role="option" data-filter="graphics" aria-selected="false">Graphics</button></li>
+            <li><button class="skill-filter" type="button" role="option" data-filter="ai" aria-selected="false">AI Tools</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <ul class="skill-grid" id="skill-grid">
+        <li class="skill-card" data-category="web" style="--ring: #e34f26;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">HTML5</span>
+        </li>
+        <li class="skill-card" data-category="web" style="--ring: #1572b6;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">CSS3</span>
+        </li>
+        <li class="skill-card" data-category="web" style="--ring: #eab308;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">JavaScript</span>
+        </li>
+        <li class="skill-card" data-category="web" style="--ring: #f89820;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Java</span>
+        </li>
+        <li class="skill-card" data-category="graphics" style="--ring: #a259ff;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/figma/figma-original.svg" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Figma</span>
+        </li>
+        <li class="skill-card" data-category="graphics" style="--ring: #00c4cc;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="assets/logos/canva.png" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Canva</span>
+        </li>
+        <li class="skill-card" data-category="video" style="--ring: #111111;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="assets/logos/capcut.png" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">CapCut</span>
+        </li>
+        <li class="skill-card" data-category="web" style="--ring: #007acc;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Visual Studio Code</span>
+        </li>
+        <li class="skill-card" data-category="web" style="--ring: #6b7280;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.simpleicons.org/github/111111" class="icon-dark-invert" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Git/GitHub</span>
+        </li>
+        <li class="skill-card" data-category="web" style="--ring: #ff6c37;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Postman</span>
+        </li>
+        <li class="skill-card" data-category="video" style="--ring: #65a30d;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="assets/logos/higgsfield.png" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Higgsfield</span>
+        </li>
+        <li class="skill-card" data-category="video" style="--ring: #6b7280;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.simpleicons.org/elevenlabs/111111" class="icon-dark-invert" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">ElevenLabs</span>
+        </li>
+        <li class="skill-card" data-category="video" style="--ring: #3b82f6;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="assets/logos/heygen.png" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">HeyGen</span>
+        </li>
+        <li class="skill-card" data-category="video" style="--ring: #ec4899;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="assets/logos/vmake.png" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Vmake</span>
+        </li>
+        <li class="skill-card" data-category="ai" style="--ring: #10a37f;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="assets/logos/chatgpt.png" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">ChatGPT</span>
+        </li>
+        <li class="skill-card" data-category="ai" style="--ring: #d97757;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.simpleicons.org/claude/D97757" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Claude</span>
+        </li>
+        <li class="skill-card" data-category="ai" style="--ring: #6d28d9;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="https://cdn.simpleicons.org/googlegemini/6D28D9" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Gemini</span>
+        </li>
+        <li class="skill-card" data-category="ai" style="--ring: #3186ff;">
+          <div class="skill-ring"><div class="skill-ring__inner"><img src="assets/logos/antigravity.svg" alt="" onerror="this.remove()"></div></div>
+          <span class="skill-card__name">Antigravity</span>
+        </li>
+      </ul>
+
+      <div class="skills-more">
+        <button id="skills-toggle" type="button" aria-expanded="false" class="px-6 py-3 rounded-xl bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-xs font-bold tracking-widest uppercase hover:opacity-90 transition-opacity">
+          See More
+        </button>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
+    </div>
+
+    <!-- 6. CONTACT SECTION -->
+    <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <div class="lg:col-span-5 space-y-6">
+          <span class="font-mono text-xs tracking-widest uppercase text-techgray block">INITIATE PROJECT // CONTACT</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-[0.95]">
+            LET'S WORK TOGETHER.
+          </h2>
+          <p class="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+            Have a project in mind or just want to say hi? Send over your project brief and feel free to reach out!
+          </p>
+
+          <div class="space-y-3 pt-2 font-mono text-xs">
+            <div class="p-4 rounded-xl bg-surface dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <span class="block text-[10px] text-techgray uppercase">DIRECT EMAIL</span>
+                <a id="emailText" href="mailto:jeanramirez@email.com" class="font-bold text-sm mt-0.5 block truncate">jeanramirez@email.com</a>
+              </div>
+              <button
+                type="button"
+                id="copyEmailBtn"
+                class="px-3 py-1.5 rounded-lg border border-gray-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 hover:border-obsidian dark:hover:border-white transition-colors text-[11px] font-bold uppercase shrink-0"
+              >
+                COPY
+              </button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-surface dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800">
+              <span class="block text-[10px] text-techgray uppercase mb-2">SOCIAL CHANNELS</span>
+              <div class="flex flex-wrap gap-3 font-bold">
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">LINKEDIN</a>
+                <span>&bull;</span>
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">GITHUB</a>
+                <span>&bull;</span>
+                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">YOUTUBE</a>
+                <span>&bull;</span>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">FACEBOOK</a>
+                <span>&bull;</span>
+                <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">DISCORD</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 p-6 sm:p-8">
+            <form id="contactForm" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="clientName" class="block font-mono text-xs uppercase tracking-wider text-techgray mb-2">01. YOUR NAME *</label>
+                  <input
+                    type="text"
+                    id="clientName"
+                    required
+                    placeholder="Jane Dela Cruz"
+                    class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 focus:outline-none focus:border-obsidian dark:focus:border-white text-sm transition-colors"
+                  />
+                </div>
+                <div>
+                  <label for="clientEmail" class="block font-mono text-xs uppercase tracking-wider text-techgray mb-2">02. EMAIL ADDRESS *</label>
+                  <input
+                    type="email"
+                    id="clientEmail"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 focus:outline-none focus:border-obsidian dark:focus:border-white text-sm transition-colors"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <span class="block font-mono text-xs uppercase tracking-wider text-techgray mb-2">03. SERVICE NEEDED</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-xs">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="service" value="Web Development" class="peer sr-only" checked />
+                    <div class="text-center py-2.5 px-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 peer-checked:bg-obsidian peer-checked:text-white dark:peer-checked:bg-white dark:peer-checked:text-obsidian peer-checked:border-obsidian dark:peer-checked:border-white font-bold transition-all">
+                      WEB DEV
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="service" value="Video Editing" class="peer sr-only" />
+                    <div class="text-center py-2.5 px-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 peer-checked:bg-obsidian peer-checked:text-white dark:peer-checked:bg-white dark:peer-checked:text-obsidian peer-checked:border-obsidian dark:peer-checked:border-white font-bold transition-all">
+                      VIDEO EDIT
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="service" value="Graphic Design" class="peer sr-only" />
+                    <div class="text-center py-2.5 px-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 peer-checked:bg-obsidian peer-checked:text-white dark:peer-checked:bg-white dark:peer-checked:text-obsidian peer-checked:border-obsidian dark:peer-checked:border-white font-bold transition-all">
+                      GRAPHICS
+                    </div>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="service" value="Full Creative Package" class="peer sr-only" />
+                    <div class="text-center py-2.5 px-3 rounded-xl border border-gray-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 peer-checked:bg-obsidian peer-checked:text-white dark:peer-checked:bg-white dark:peer-checked:text-obsidian peer-checked:border-obsidian dark:peer-checked:border-white font-bold transition-all">
+                      ALL-IN-ONE
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="projectDetails" class="block font-mono text-xs uppercase tracking-wider text-techgray mb-2">04. PROJECT DETAILS *</label>
+                <textarea
+                  id="projectDetails"
+                  rows="4"
+                  required
+                  placeholder="Tell me about your goals, timeline, and deliverables..."
+                  class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 focus:outline-none focus:border-obsidian dark:focus:border-white text-sm transition-colors resize-none"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                class="w-full py-4 px-6 rounded-xl bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-xs sm:text-sm font-bold tracking-widest uppercase hover:opacity-90 transition-opacity flex items-center justify-center gap-2"
+              >
+                <span>TRANSMIT MESSAGE</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+            </form>
+
+            <div id="formConfirmation" class="hidden mt-5 p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-mono text-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-bold uppercase">&check; READY TO SEND</span>
+                <button type="button" id="resetFormBtn" class="underline uppercase">Send Another</button>
+              </div>
+              <p id="confirmationSummary" class="mt-1.5 opacity-90"></p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#09090B]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-techgray">
+      <div class="flex items-center gap-3">
+        <img src="assets/logo-jnr.png" alt="JNR" class="h-6 w-auto brand-logo" />
+        <span>&copy; <span id="year">2026</span> Jean Noreen E. Ramirez</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span>CREATE &bull; EDIT &bull; DESIGN</span>
+        <a href="#top" class="px-3 py-1.5 rounded-lg border border-gray-200 dark:border-zinc-800 text-obsidian dark:text-white hover:border-obsidian dark:hover:border-white transition-colors">
+          TOP &uarr;
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CASE STUDY MODAL PREVIEW -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-2xl overflow-hidden animate-fade-up">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-zinc-800 font-mono text-xs">
+        <span id="modalCaseId" class="font-bold uppercase tracking-widest text-techgray">CASE // 001</span>
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="px-3 py-1 rounded-lg border border-gray-200 dark:border-zinc-700 hover:bg-gray-100 dark:hover:bg-zinc-800 font-bold"
+        >
+          ESC / CLOSE &times;
+        </button>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
+        <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 aspect-video">
+          <img id="modalImage" src="" alt="Project Preview" class="w-full h-full object-contain" />
+        </div>
+
+        <div id="modalGallery" class="hidden flex flex-wrap gap-2"></div>
+
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span id="modalCategory" class="px-2.5 py-1 rounded-md bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-[11px] font-bold uppercase">
+              GRAPHICS
+            </span>
+            <span id="modalYear" class="font-mono text-xs text-techgray">2026</span>
+          </div>
+          <h3 id="modalTitle" class="font-display font-bold text-3xl sm:text-4xl uppercase tracking-tight">
+            PROJECT TITLE
+          </h3>
+          <p id="modalDescription" class="mt-3 text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed"></p>
+        </div>
+
+        <div id="modalContributionsWrap" class="hidden pt-4 border-t border-gray-200 dark:border-zinc-800">
+          <span class="block font-mono text-[10px] text-techgray uppercase tracking-widest mb-2.5">MY CONTRIBUTIONS</span>
+          <ul id="modalContributions" class="space-y-1.5 text-sm text-gray-700 dark:text-gray-300 list-disc pl-5"></ul>
+        </div>
+
+        <div id="modalResultsWrap" class="hidden pt-4 border-t border-gray-200 dark:border-zinc-800">
+          <span class="block font-mono text-[10px] text-techgray uppercase tracking-widest mb-2.5">PROJECT RESULTS</span>
+          <ul id="modalResults" class="space-y-1.5 text-sm text-gray-700 dark:text-gray-300 list-disc pl-5"></ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-gray-200 dark:border-zinc-800 font-mono text-xs">
+          <div>
+            <span class="block text-[10px] text-techgray uppercase mb-1.5">KEY DELIVERABLES</span>
+            <p id="modalDeliverables" class="font-semibold text-obsidian dark:text-white"></p>
+          </div>
+          <div>
+            <span class="block text-[10px] text-techgray uppercase mb-1.5">TOOLS &amp; STACK</span>
+            <p id="modalTools" class="font-semibold text-obsidian dark:text-white"></p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a id="modalShowcaseLink" href="projects.html" class="px-5 py-2.5 rounded-xl bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition-opacity">
+            OPEN IN SHOWCASE &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
