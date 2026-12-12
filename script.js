@@ -19,6 +19,26 @@
   splash.addEventListener('click', dismiss);
 })();
 
+// Flip the profile card between its portrait and information sides
+(function () {
+  var card = document.getElementById('profileCardFlip');
+  if (!card) return;
+
+  function flipCard() {
+    var isFlipped = card.classList.toggle('is-flipped');
+    card.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+    card.setAttribute('aria-label', isFlipped ? 'Flip profile card back to portrait' : 'Flip profile card to view full details');
+  }
+
+  card.addEventListener('click', flipCard);
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      flipCard();
+    }
+  });
+})();
+
 // Credentials section tabs
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.credential-tab'));

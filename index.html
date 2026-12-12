@@ -39,7 +39,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=credentials-tabs" />
+  <link rel="stylesheet" href="styles.css?v=profile-card-placement" />
 </head>
 <body class="font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
 
@@ -295,45 +295,52 @@
             <div class="hidden sm:block absolute -top-5 -left-5 w-28 h-12 diagonal-accent opacity-80 pointer-events-none"></div>
             <div class="hidden sm:block absolute -bottom-5 -right-5 w-32 h-14 diagonal-accent opacity-80 pointer-events-none"></div>
 
-            <div class="relative rounded-2xl border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 p-3.5 sm:p-5 shadow-sm overflow-hidden">
-              <div class="flex items-center justify-between px-2 pb-3.5 font-mono text-[11px] text-techgray uppercase tracking-widest border-b border-gray-200 dark:border-zinc-800">
-                <span>ID // JNR_CREATIVE</span>
-                <span>#DREAMCREATEINSPIRE</span>
-              </div>
-
-              <div class="relative mt-3.5 rounded-xl overflow-hidden bg-white dark:bg-zinc-950 aspect-[4/4.15] flex flex-col items-center justify-center border border-gray-100 dark:border-zinc-800/80 p-6 group">
-                <div class="absolute top-3.5 left-3.5 w-4 h-4 border-t-2 border-l-2 border-obsidian dark:border-white z-20"></div>
-                <div class="absolute top-3.5 right-3.5 w-4 h-4 border-t-2 border-r-2 border-obsidian dark:border-white z-20"></div>
-                <div class="absolute bottom-3.5 left-3.5 w-4 h-4 border-b-2 border-l-2 border-obsidian dark:border-white z-20"></div>
-                <div class="absolute bottom-3.5 right-3.5 w-4 h-4 border-b-2 border-r-2 border-obsidian dark:border-white z-20"></div>
-
-                <div class="relative z-10 text-center space-y-3 my-auto">
-                  <img src="assets/logo-jnr.png" alt="JNR Logo" class="h-12 w-auto mx-auto mb-2 brand-logo" />
-                  <span class="inline-block font-mono text-[10px] tracking-[0.25em] uppercase text-techgray">
-                    MULTIDISCIPLINARY SYSTEM
-                  </span>
-                  <h3 class="font-sans font-extrabold text-xl sm:text-2xl tracking-tight uppercase text-obsidian dark:text-white">
-                    JEAN RAMIREZ
-                  </h3>
-                  <div class="flex flex-wrap items-center justify-center gap-2 pt-2 font-mono text-[11px]">
-                    <a href="#services" class="px-2.5 py-1 rounded-md border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 hover:border-obsidian dark:hover:border-white transition-colors">
-                      01. WEB DEV
-                    </a>
-                    <a href="#services" class="px-2.5 py-1 rounded-md border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 hover:border-obsidian dark:hover:border-white transition-colors">
-                      02. VIDEO EDIT
-                    </a>
-                    <a href="#services" class="px-2.5 py-1 rounded-md border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 hover:border-obsidian dark:hover:border-white transition-colors">
-                      03. GRAPHICS
-                    </a>
+            <div id="profileCardFlip" class="profile-flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip profile card to view full details">
+              <div class="profile-flip-card__inner">
+                <div class="profile-flip-card__face profile-flip-card__front">
+                  <div class="profile-preview">
+                    <span class="profile-preview__topline"><span>ID // JNR_CREATIVE</span><span>#DREAMCREATEINSPIRE</span></span>
+                    <span class="profile-preview__frame">
+                      <span class="profile-preview__corner profile-preview__corner--tl"></span>
+                      <span class="profile-preview__corner profile-preview__corner--tr"></span>
+                      <span class="profile-preview__corner profile-preview__corner--bl"></span>
+                      <span class="profile-preview__corner profile-preview__corner--br"></span>
+                      <img src="assets/portrait-cutout.png" alt="" class="profile-preview__silhouette" />
+                    </span>
+                    <span class="profile-preview__hint">CLICK TO FLIP CARD <span aria-hidden="true">↗</span></span>
                   </div>
                 </div>
-
-                <div class="w-full mt-auto z-20 flex flex-wrap justify-between items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md border border-gray-200 dark:border-zinc-800 font-mono text-[10px] sm:text-[11px] font-semibold uppercase">
-                  <span class="flex items-center gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-obsidian dark:bg-white"></span>
-                    CREATE // EDIT // DESIGN
-                  </span>
-                  <span class="text-techgray">VER 2.6</span>
+                <div class="profile-flip-card__face profile-flip-card__back">
+                  <div class="profile-id-card profile-id-card--back">
+                    <div class="profile-id-card__header"><span>ID // JNR_CREATIVE</span><span>#DREAMCREATEINSPIRE</span></div>
+                    <div class="profile-id-card__panel">
+                      <span class="profile-id-card__corner profile-id-card__corner--tl"></span>
+                      <span class="profile-id-card__corner profile-id-card__corner--tr"></span>
+                      <span class="profile-id-card__corner profile-id-card__corner--bl"></span>
+                      <span class="profile-id-card__corner profile-id-card__corner--br"></span>
+                      <div class="profile-id-card__body">
+                        <div class="profile-id-card__portrait"><img src="assets/portrait-cutout.png" alt="" /></div>
+                        <div class="profile-id-card__details">
+                          <img src="assets/logo-jnr.png" alt="JNR" class="profile-id-card__logo brand-logo" />
+                          <p class="profile-id-card__eyebrow">MULTIDISCIPLINARY SYSTEM</p>
+                          <h2>JEAN RAMIREZ</h2>
+                          <p class="profile-id-card__role">ASPIRING WEB DEVELOPER &amp;<br />MULTIMEDIA CREATOR</p>
+                          <div class="profile-id-card__availability">
+                            <strong><i></i> OPEN TO OPPORTUNITIES</strong>
+                            <span>WORK AVAILABILITY:</span>
+                            <div><b>ONSITE</b><b>WFH</b><b>HYBRID</b></div>
+                          </div>
+                        </div>
+                        <div class="profile-id-card__contacts">
+                          <span><b>in</b> linkedin.com/in/jeanramirez</span>
+                          <span><b>f</b> facebook.com/jnr.creative</span>
+                          <span><b>@</b> jeanramirez@gmail.com</span>
+                        </div>
+                      </div>
+                      <div class="profile-id-card__barcode" aria-hidden="true"></div>
+                    </div>
+                    <div class="profile-id-card__footer"><span><i></i> CREATE // EDIT // DESIGN</span><span>VER 2.6</span></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -395,7 +402,7 @@
               <span class="stack-pill">Java</span>
               <span class="stack-pill">Visual Studio Code</span>
               <span class="stack-pill">Postman</span>
-              <span class="stack-pill">Git / GitHub</span>
+              <span class="stack-pill">Git</span>
               <span class="stack-pill">Antigravity</span>
               <span class="stack-pill">Claude</span>
               <span class="stack-pill">Codex</span>
@@ -478,7 +485,7 @@
         </article>
       </div>
 
-      <div class="tool-marquee" role="img" aria-label="Skills and tools: HTML5, CSS3, JavaScript, Java, Figma, Canva, CapCut, Visual Studio Code, GitHub, Postman, Higgsfield, ElevenLabs, HeyGen, Vmake, ChatGPT, Claude, Gemini, and Antigravity">
+      <div class="tool-marquee" role="img" aria-label="Skills and tools: HTML5, CSS3, JavaScript, Java, Figma, Canva, CapCut, Visual Studio Code, Postman, Higgsfield, ElevenLabs, HeyGen, Vmake, ChatGPT, Claude, Gemini, and Antigravity">
         <div class="tool-marquee__track">
           <div class="tool-marquee__group" aria-hidden="true">
             <span class="tool-marquee__item" title="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt=""></span>
@@ -489,7 +496,6 @@
             <span class="tool-marquee__item" title="Canva"><img src="assets/logos/canva.png" alt=""></span>
             <span class="tool-marquee__item" title="CapCut"><img src="assets/logos/capcut.png" alt=""></span>
             <span class="tool-marquee__item" title="Visual Studio Code"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt=""></span>
-            <span class="tool-marquee__item" title="GitHub"><img src="https://cdn.simpleicons.org/github/ffffff" alt=""></span>
             <span class="tool-marquee__item" title="Postman"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg" alt=""></span>
             <span class="tool-marquee__item" title="Higgsfield"><img src="assets/logos/higgsfield.png" alt=""></span>
             <span class="tool-marquee__item" title="ElevenLabs"><img src="https://cdn.simpleicons.org/elevenlabs/ffffff" alt=""></span>
@@ -509,7 +515,6 @@
             <span class="tool-marquee__item" title="Canva"><img src="assets/logos/canva.png" alt=""></span>
             <span class="tool-marquee__item" title="CapCut"><img src="assets/logos/capcut.png" alt=""></span>
             <span class="tool-marquee__item" title="Visual Studio Code"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt=""></span>
-            <span class="tool-marquee__item" title="GitHub"><img src="https://cdn.simpleicons.org/github/ffffff" alt=""></span>
             <span class="tool-marquee__item" title="Postman"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg" alt=""></span>
             <span class="tool-marquee__item" title="Higgsfield"><img src="assets/logos/higgsfield.png" alt=""></span>
             <span class="tool-marquee__item" title="ElevenLabs"><img src="https://cdn.simpleicons.org/elevenlabs/ffffff" alt=""></span>
@@ -615,13 +620,7 @@
               <div class="flex flex-wrap gap-3 font-bold">
                 <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">LINKEDIN</a>
                 <span>&bull;</span>
-                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">GITHUB</a>
-                <span>&bull;</span>
-                <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">YOUTUBE</a>
-                <span>&bull;</span>
                 <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">FACEBOOK</a>
-                <span>&bull;</span>
-                <a href="https://discord.com/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:opacity-70">DISCORD</a>
               </div>
             </div>
           </div>
@@ -800,6 +799,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=credentials-tabs"></script>
+  <script src="script.js?v=profile-card-layout"></script>
 </body>
 </html>

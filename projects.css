@@ -316,6 +316,17 @@ button:focus-visible, a:focus-visible, input:focus-visible {
 .shelf__grid .tech-card {
   background-color: var(--bg-primary);
 }
+.project-card__preview { aspect-ratio: 16 / 10; }
+.shelf--video .shelf__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 266px), 266px));
+  justify-content: center;
+  align-items: start;
+}
+.shelf--video .project-card__preview { aspect-ratio: 9 / 16; }
+.shelf--video .project-card > div > .p-6 { padding: 1rem; }
+.shelf--video .project-card .p-6 h3 { font-size: 1.125rem; line-height: 1.15; }
+.shelf--video .project-card .p-6 p { font-size: .75rem; line-height: 1.45; }
+.shelf--video .project-card > div:last-child { padding: .7rem .85rem; font-size: 9px; }
 .shelf__grid .cover-card__pdf {
   position: absolute;
   inset: 0;
@@ -378,6 +389,20 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   --step-1: 64%;
   --step-2: 110%;
 }
+.shelf--graphics-square .coverflow { height: clamp(280px, 36vw, 350px); }
+.shelf--graphics-square .cover-card {
+  aspect-ratio: 1;
+  width: min(58vw, 300px);
+  --step-1: 62%;
+  --step-2: 106%;
+}
+.shelf--graphics-portrait .coverflow { height: clamp(320px, 42vw, 390px); }
+.shelf--graphics-portrait .cover-card {
+  aspect-ratio: 4 / 5;
+  width: min(64vw, 284px);
+}
+.shelf--graphics-square .shelf__grid .project-card__preview { aspect-ratio: 1; }
+.shelf--graphics-portrait .shelf__grid .project-card__preview { aspect-ratio: 4 / 5; }
 
 /* Coverflow Card */
 .cover-card {
@@ -735,6 +760,9 @@ html.dark .modal__media { background-color: #09090B; }
   .shelf--video .cover-card { --step-1: 42%; --step-2: 68%; }
   .shelf--graphics .coverflow { height: 335px; }
   .shelf--graphics .cover-card { --step-1: 38%; --step-2: 62%; }
+  .shelf--graphics-square .coverflow { height: 300px; }
+  .shelf--graphics-square .cover-card { --step-1: 38%; --step-2: 62%; }
+  .shelf--graphics-portrait .coverflow { height: 335px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

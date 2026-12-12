@@ -34,7 +34,7 @@
   }
 
   function layoutCoverflow(row, resetCenter) {
-    var rowKey = row.getAttribute('data-row');
+    var rowKey = row.getAttribute('data-shelf-id') || row.getAttribute('data-row');
     var visible = Array.prototype.slice.call(row.querySelectorAll('.cover-card')).filter(function (c) {
       return !c.hidden;
     });
@@ -77,7 +77,8 @@
       var rowAllowed = activeFilter === 'all' || rowCat === activeFilter;
       var rowCards = Array.prototype.slice.call(row.querySelectorAll('.cover-card'));
       var gridCards = Array.prototype.slice.call(row.querySelectorAll('.shelf__grid .project-card'));
-      var projectTypeFilter = activeProjectFilters[rowCat] || 'all';
+      var rowKey = row.getAttribute('data-shelf-id') || rowCat;
+      var projectTypeFilter = activeProjectFilters[rowKey] || 'all';
       var rowVisible = 0;
 
       rowCards.forEach(function (card, idx) {
@@ -114,7 +115,7 @@
   }
 
   function setProjectTypeFilter(row, nextFilter) {
-    var rowKey = row.getAttribute('data-row');
+    var rowKey = row.getAttribute('data-shelf-id') || row.getAttribute('data-row');
     var filterWrap = row.querySelector('.shelf-filter');
     if (!filterWrap) return;
     activeProjectFilters[rowKey] = nextFilter || 'all';
@@ -137,7 +138,7 @@
   rows.forEach(function (row) {
     var filterWrap = row.querySelector('.shelf-filter');
     if (!filterWrap) return;
-    activeProjectFilters[row.getAttribute('data-row')] = 'all';
+    activeProjectFilters[row.getAttribute('data-shelf-id') || row.getAttribute('data-row')] = 'all';
     var button = filterWrap.querySelector('.shelf-filter-btn');
     var menu = filterWrap.querySelector('.shelf-filter-menu');
     if (!button || !menu) return;
@@ -166,6 +167,7 @@
     var hasPdf = !!data.pdf;
     var hasVideo = !!data.video;
     var hasEmbeddedMedia = hasPdf || hasVideo;
+    var pdfPage = parseInt(data.pdfPage, 10) || 1;
     if (modalImg) {
       if (data.image && !hasEmbeddedMedia) {
         modalImg.style.display = '';
@@ -177,7 +179,7 @@
     }
     if (modalDocumentPreview) {
       modalDocumentPreview.hidden = !hasEmbeddedMedia;
-      if (hasPdf) modalDocumentPreview.src = data.pdf;
+      if (hasPdf) modalDocumentPreview.src = data.pdf + '#page=' + pdfPage;
       else if (hasVideo) modalDocumentPreview.src = data.video;
       else modalDocumentPreview.removeAttribute('src');
       modalDocumentPreview.title = (data.title || 'Project') + (hasVideo ? ' video player' : ' document preview');
@@ -197,7 +199,7 @@
         modalPdfLink.href = data.videoLink || data.video;
         modalPdfLink.textContent = 'Watch video in Google Drive';
       } else if (hasPdf) {
-        modalPdfLink.href = data.pdf;
+        modalPdfLink.href = data.pdf + '#page=' + pdfPage;
         modalPdfLink.textContent = 'Open artwork PDF';
       }
     }
@@ -261,7 +263,7 @@
 
   // Coverflow & Expandable Grid interactions per shelf
   rows.forEach(function (row) {
-    var rowKey = row.getAttribute('data-row');
+    var rowKey = row.getAttribute('data-shelf-id') || row.getAttribute('data-row');
     var arrows = Array.prototype.slice.call(row.querySelectorAll('.shelf-arrow'));
     var coverflowWrap = row.querySelector('.coverflow-stage');
     var stageEl = row.querySelector('.coverflow');
@@ -277,14 +279,15 @@
         if (!data) return '';
         var caseNum = 'CASE // ' + String(idx + 1).padStart(3, '0');
         var categoryLabel = (data.category || 'PROJECT').toUpperCase();
+        var pdfPage = parseInt(data.pdfPage, 10) || 1;
         var previewMarkup = data.pdf
-          ? '<iframe src="' + escapeHtml(data.pdf + '#page=1&toolbar=0&navpanes=0&scrollbar=0') + '" title="' + escapeHtml(data.title) + ' preview" class="cover-card__pdf" loading="lazy" tabindex="-1"></iframe>'
+          ? '<iframe src="' + escapeHtml(data.pdf + '#page=' + pdfPage + '&toolbar=0&navpanes=0&scrollbar=0') + '" title="' + escapeHtml(data.title) + ' preview" class="cover-card__pdf" loading="lazy" tabindex="-1"></iframe>'
           : '<img src="' + escapeHtml(data.image) + '" alt="' + escapeHtml(data.title) + '" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />';
         var toolsText = (data.tools || '').replace(/\s*•\s*/g, ', ');
         return (
           '<article data-card-index="' + idx + '" class="tech-card project-card cursor-pointer group">' +
             '<div>' +
-              '<div class="relative aspect-[16/10] bg-white dark:bg-zinc-950 border-b border-gray-200 dark:border-zinc-800 overflow-hidden">' +
+              '<div class="project-card__preview relative bg-white dark:bg-zinc-950 border-b border-gray-200 dark:border-zinc-800 overflow-hidden">' +
                 previewMarkup +
                 '<div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm border border-gray-200 dark:border-zinc-700 font-mono text-[10px] font-bold uppercase text-obsidian dark:text-white">' + escapeHtml(caseNum) + '</div>' +
                 '<div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-[10px] font-bold uppercase">' + escapeHtml(categoryLabel) + '</div>' +
@@ -436,10 +439,10 @@
       var titles = { web: 'Web Dev', video: 'Video Editing', graphics: 'Graphics' };
       document.title = titles[lockedFilter] + ' Projects | Jean Ramirez';
       setFilter(lockedFilter);
-      var categoryRow = rows.filter(function (row) {
+      var categoryRows = rows.filter(function (row) {
         return row.getAttribute('data-row') === lockedFilter;
-      })[0];
-      if (categoryRow) {
+      });
+      categoryRows.forEach(function (categoryRow) {
         var categoryCoverflow = categoryRow.querySelector('.coverflow-stage');
         var categoryGrid = categoryRow.querySelector('.shelf__grid');
         var categoryExpandBtn = categoryRow.querySelector('.shelf-expand-btn');
@@ -449,7 +452,7 @@
           categoryGrid.hidden = false;
           categoryExpandBtn.setAttribute('aria-expanded', 'true');
         }
-      }
+      });
       return;
     }
   }
