@@ -19,6 +19,27 @@
   splash.addEventListener('click', dismiss);
 })();
 
+// Credentials section tabs
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.credential-tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-credential-panel]'));
+  if (!tabs.length || !panels.length) return;
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var selected = tab.getAttribute('data-credential');
+      tabs.forEach(function (item) {
+        var isActive = item === tab;
+        item.classList.toggle('is-active', isActive);
+        item.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-credential-panel') !== selected;
+      });
+    });
+  });
+})();
+
 // Footer year
 var yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();

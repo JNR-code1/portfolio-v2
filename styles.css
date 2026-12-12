@@ -217,6 +217,28 @@ html.dark .tech-card:hover {
   .tool-marquee__track { animation: none; }
 }
 
+.credential-tab {
+  min-height: 42px;
+  padding: 0 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.65rem;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.credential-tab:hover { border-color: var(--text-primary); }
+.credential-tab.is-active {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-primary);
+}
+.credential-grid[hidden] { display: none; }
+
 .capability-list {
   list-style: none;
   margin: 0 0 2rem 0;

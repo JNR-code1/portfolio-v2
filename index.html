@@ -39,7 +39,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=a87eb1f" />
+  <link rel="stylesheet" href="styles.css?v=credentials-tabs" />
 </head>
 <body class="font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
 
@@ -133,7 +133,8 @@
         <a href="#about" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">01. About</a>
         <a href="#services" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">02. Capabilities</a>
         <a href="#work" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">04. Works</a>
-        <a href="#contact" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">05. Contact</a>
+        <a href="#credentials" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">05. Credentials</a>
+        <a href="#contact" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">06. Contact</a>
       </nav>
 
       <!-- Right Controls: Mode Toggle + Download CV + Mobile Menu -->
@@ -181,7 +182,8 @@
       <a href="#about" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">01. About</a>
       <a href="#services" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">02. Capabilities</a>
       <a href="#work" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">04. Works</a>
-      <a href="#contact" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">05. Contact</a>
+      <a href="#credentials" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">05. Credentials</a>
+      <a href="#contact" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">06. Contact</a>
       <a href="assets/Jean-Ramirez-CV.pdf" download class="block py-2.5 px-3 rounded-lg bg-obsidian dark:bg-white text-white dark:text-obsidian font-bold text-center">Download CV</a>
     </div>
   </header>
@@ -551,7 +553,36 @@
       <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
     </div>
 
-    <!-- 5. CONTACT SECTION -->
+    <!-- 5. CREDENTIALS SECTION -->
+    <section id="credentials" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div>
+          <span class="font-mono text-xs tracking-widest uppercase text-techgray block mb-2">MILESTONES // DOCUMENTS</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none">CREDENTIALS</h2>
+        </div>
+        <div class="credential-tabs flex flex-wrap gap-2" role="group" aria-label="Choose credentials type">
+          <button class="credential-tab is-active" type="button" data-credential="achievements" aria-pressed="true">Achievements</button>
+          <button class="credential-tab" type="button" data-credential="certificates" aria-pressed="false">Certificates</button>
+        </div>
+      </div>
+
+      <div class="credential-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" data-credential-panel="achievements">
+        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">ACHIEVEMENT // 01</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Achievement title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the achievement and a short description here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Details to be added</span></article>
+        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">ACHIEVEMENT // 02</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Achievement title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the achievement and a short description here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Details to be added</span></article>
+        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">ACHIEVEMENT // 03</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Achievement title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the achievement and a short description here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Details to be added</span></article>
+      </div>
+
+      <div class="credential-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" data-credential-panel="certificates" hidden>
+        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 01</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Certificate title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the issuing organization and year here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Certificate file to be added</span></article>
+        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 02</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Certificate title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the issuing organization and year here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Certificate file to be added</span></article>
+        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 03</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Certificate title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the issuing organization and year here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Certificate file to be added</span></article>
+      </div>
+    </section>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
+    </div>
+    <!-- 6. CONTACT SECTION -->
     <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
@@ -769,6 +800,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=a87eb1f"></script>
+  <script src="script.js?v=credentials-tabs"></script>
 </body>
 </html>
