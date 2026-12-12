@@ -239,6 +239,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 
     projectsGrid.innerHTML = filtered.map(function (project, index) {
       var dataIdx = projectsData.indexOf(project);
+      var actionLabel = project.isOverview ? 'VIEW CATEGORY' : 'INSPECT';
       return (
         '<article data-project-index="' + dataIdx + '" class="tech-card project-card cursor-pointer animate-fade-up group" style="animation-delay: ' + (index * 50) + 'ms">' +
           '<div>' +
@@ -254,7 +255,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
           '</div>' +
           '<div class="px-6 py-4 border-t border-gray-200 dark:border-zinc-800 flex items-center justify-between gap-3 font-mono text-[11px] text-techgray">' +
             '<span class="truncate">' + project.tools + '</span>' +
-            '<span class="font-bold text-obsidian dark:text-white whitespace-nowrap shrink-0 group-hover:translate-x-1 transition-transform">INSPECT &rarr;</span>' +
+            '<span class="font-bold text-obsidian dark:text-white whitespace-nowrap shrink-0 group-hover:translate-x-1 transition-transform">' + actionLabel + ' &rarr;</span>' +
           '</div>' +
         '</article>'
       );
@@ -264,6 +265,11 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   projectsGrid.addEventListener('click', function (e) {
     var card = e.target.closest('[data-project-index]');
     if (!card) return;
+    var project = projectsData[parseInt(card.getAttribute('data-project-index'), 10)];
+    if (project && project.isOverview && project.showcaseUrl) {
+      window.location.assign(project.showcaseUrl);
+      return;
+    }
     openProjectModal(parseInt(card.getAttribute('data-project-index'), 10));
   });
 

@@ -236,6 +236,18 @@
           <span class="shelf__ratio">16:9</span>
           <span class="shelf__count">5 Projects</span>
         </div>
+        <div class="shelf-filter">
+          <button class="filter-pill shelf-filter-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="web-project-filter">
+            <span class="shelf-filter-label">All</span>
+            <svg class="profile-pill__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="shelf-filter-menu" id="web-project-filter" role="menu" hidden>
+            <button class="shelf-filter-option is-active" type="button" role="menuitemradio" aria-checked="true" data-project-filter="all">All</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="personal">Personal Project</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="client">Client Project</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="academic">Capstone / Academic</button>
+          </div>
+        </div>
       </div>
 
       <div class="coverflow-stage">
@@ -244,7 +256,7 @@
         </button>
 
         <div class="coverflow">
-        <article class="cover-card cover-card--w1" data-category="web" data-search="product landing page html css responsive" data-project='{"title":"Product Landing Page","category":"Web Dev","status":"Completed","year":"2025","tools":"HTML5 • CSS3 • Figma","desc":"Clean conversion-focused landing page built with responsive CSS grid layouts, crisp typography, and smooth call-to-action sections.","image":"assets/project-web.png"}'>
+        <article class="cover-card cover-card--w1" data-project-types="personal" data-category="web" data-search="product landing page html css responsive" data-project='{"title":"Product Landing Page","category":"Web Dev","status":"Completed","year":"2025","tools":"HTML5 • CSS3 • Figma","desc":"Clean conversion-focused landing page built with responsive CSS grid layouts, crisp typography, and smooth call-to-action sections.","image":"assets/project-web.png"}'>
           <img class="cover-card__bg" src="assets/project-web.png" alt="Product Landing Page" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -258,7 +270,7 @@
           </div>
         </article>
 
-        <article class="cover-card cover-card--w2" data-category="web" data-search="pos inventory forecasting capstone banelo bake brew html css javascript postgresql linear regression" data-project='{"title":"POS &amp; Inventory Management System with Forecasting (Capstone)","category":"Web Dev","status":"Completed • Team of 4","year":"2026","tools":"HTML • CSS • JavaScript • PostgreSQL","desc":"A web and mobile system built for Banelo Bake and Brew, a small food business that tracked sales and inventory by hand. The web dashboard manages products, inventory, recipes and waste records, while the mobile app handles point of sale.","image":"assets/projects/banelo/dashboard-overview.png","contributions":["Worked mainly on the web dashboard for managing products, inventory, recipes and waste records","Designed the user interface","Contributed to the mobile ordering app","Helped plan the system through data flow diagrams (DFDs) and user stories"],"results":["Sales forecasting for beverages and pastries using Linear Regression, trained on 3,311 transactions across 407 days","Forecasting model reached a Mean Absolute Error of 1.06 units","Rated Very Acceptable (4.59 weighted mean) under ISO/IEC 25010:2011"],"gallery":[{"label":"Web Dashboard","src":"assets/projects/banelo/dashboard-overview.png"},{"label":"Sales Forecast","src":"assets/projects/banelo/sales-forecast.png"},{"label":"Inventory List","src":"assets/projects/banelo/inventory-list.png"},{"label":"Waste Records","src":"assets/projects/banelo/waste-tracking.png"},{"label":"Mobile POS","src":"assets/projects/banelo/mobile-pos.png"}]}'>
+        <article class="cover-card cover-card--w2" data-project-types="academic" data-category="web" data-search="pos inventory forecasting capstone banelo bake brew html css javascript postgresql linear regression" data-project='{"title":"POS &amp; Inventory Management System with Forecasting (Capstone)","category":"Web Dev","status":"Completed • Team of 4","year":"2026","tools":"HTML • CSS • JavaScript • PostgreSQL","desc":"A web and mobile system built for Banelo Bake and Brew, a small food business that tracked sales and inventory by hand. The web dashboard manages products, inventory, recipes and waste records, while the mobile app handles point of sale.","image":"assets/projects/banelo/dashboard-overview.png","contributions":["Worked mainly on the web dashboard for managing products, inventory, recipes and waste records","Designed the user interface","Contributed to the mobile ordering app","Helped plan the system through data flow diagrams (DFDs) and user stories"],"results":["Sales forecasting for beverages and pastries using Linear Regression, trained on 3,311 transactions across 407 days","Forecasting model reached a Mean Absolute Error of 1.06 units","Rated Very Acceptable (4.59 weighted mean) under ISO/IEC 25010:2011"],"gallery":[{"label":"Web Dashboard","src":"assets/projects/banelo/dashboard-overview.png"},{"label":"Sales Forecast","src":"assets/projects/banelo/sales-forecast.png"},{"label":"Inventory List","src":"assets/projects/banelo/inventory-list.png"},{"label":"Waste Records","src":"assets/projects/banelo/waste-tracking.png"},{"label":"Mobile POS","src":"assets/projects/banelo/mobile-pos.png"}]}'>
           <img class="cover-card__bg" src="assets/projects/banelo/dashboard-overview.png" alt="Banelo Bake and Brew POS and Inventory Dashboard" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -272,7 +284,7 @@
           </div>
         </article>
 
-        <article class="cover-card cover-card--w3" data-category="web" data-search="hris human resource information system react vite tailwind router axios recharts jspdf postman jwt" data-project='{"title":"HRIS (Human Resource Information System)","category":"Web Dev","status":"Completed","year":"2026","tools":"React • Vite • Tailwind CSS • React Router • Axios • Recharts • jsPDF","desc":"A web-based HR system with separate admin and employee portals. Built analytics, performance management with live KPI preview, employee engagement features, and JWT-authenticated admin API routes.","image":"assets/projects/hris/employee-performance-kpi.png","contributions":["Built an analytics dashboard showing headcount, absenteeism, leave usage, overtime cost and turnover","Developed performance management for goals, KPIs and evaluations, with live KPI progress preview","Built the employee performance page from scratch","Created announcements, feedback, surveys, and recognition with PDF certificates","Built admin API routes for departments, positions, events, documents and reports, tested in Postman with JWT authentication"],"gallery":[{"label":"Employee KPI","src":"assets/projects/hris/employee-performance-kpi.png"},{"label":"Admin Analytics","src":"assets/projects/hris/admin-analytics.png"},{"label":"Update KPI Modal","src":"assets/projects/hris/admin-performance-update-kpi.png"},{"label":"PDF Certificate","src":"assets/projects/hris/employee-recognition-certificate.png"},{"label":"Employee Surveys","src":"assets/projects/hris/employee-surveys.png"}]}'>
+        <article class="cover-card cover-card--w3" data-project-types="academic" data-category="web" data-search="hris human resource information system react vite tailwind router axios recharts jspdf postman jwt" data-project='{"title":"HRIS (Human Resource Information System)","category":"Web Dev","status":"Completed","year":"2026","tools":"React • Vite • Tailwind CSS • React Router • Axios • Recharts • jsPDF","desc":"A web-based HR system with separate admin and employee portals. Built analytics, performance management with live KPI preview, employee engagement features, and JWT-authenticated admin API routes.","image":"assets/projects/hris/employee-performance-kpi.png","contributions":["Built an analytics dashboard showing headcount, absenteeism, leave usage, overtime cost and turnover","Developed performance management for goals, KPIs and evaluations, with live KPI progress preview","Built the employee performance page from scratch","Created announcements, feedback, surveys, and recognition with PDF certificates","Built admin API routes for departments, positions, events, documents and reports, tested in Postman with JWT authentication"],"gallery":[{"label":"Employee KPI","src":"assets/projects/hris/employee-performance-kpi.png"},{"label":"Admin Analytics","src":"assets/projects/hris/admin-analytics.png"},{"label":"Update KPI Modal","src":"assets/projects/hris/admin-performance-update-kpi.png"},{"label":"PDF Certificate","src":"assets/projects/hris/employee-recognition-certificate.png"},{"label":"Employee Surveys","src":"assets/projects/hris/employee-surveys.png"}]}'>
           <img class="cover-card__bg" src="assets/projects/hris/employee-performance-kpi.png" alt="HRIS Web Application" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -286,7 +298,7 @@
           </div>
         </article>
 
-        <article class="cover-card cover-card--w4" data-category="web" data-search="interactive ui components javascript dom" data-project='{"title":"Interactive UI Kit","category":"Web Dev","status":"Ongoing","year":"2026","tools":"HTML5 • CSS3 • JavaScript","desc":"Reusable modular cards, filters, modals, and smooth navigation patterns built with vanilla JavaScript.","image":"assets/project-web.png"}'>
+        <article class="cover-card cover-card--w4" data-project-types="personal" data-category="web" data-search="interactive ui components javascript dom" data-project='{"title":"Interactive UI Kit","category":"Web Dev","status":"Ongoing","year":"2026","tools":"HTML5 • CSS3 • JavaScript","desc":"Reusable modular cards, filters, modals, and smooth navigation patterns built with vanilla JavaScript.","image":"assets/project-web.png"}'>
           <img class="cover-card__bg" src="assets/project-web.png" alt="Interactive UI Kit" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -300,7 +312,7 @@
           </div>
         </article>
 
-        <article class="cover-card cover-card--w5" data-category="web" data-search="business showcase website responsive html css" data-project='{"title":"Small Business Website","category":"Web Dev","status":"Completed","year":"2025","tools":"HTML5 • CSS3 • GitHub","desc":"Mobile-friendly storefront and inquiry website crafted to highlight services and contact channels.","image":"assets/project-web.png"}'>
+        <article class="cover-card cover-card--w5" data-project-types="client" data-category="web" data-search="business showcase website responsive html css" data-project='{"title":"Small Business Website","category":"Web Dev","status":"Completed","year":"2025","tools":"HTML5 • CSS3 • GitHub","desc":"Mobile-friendly storefront and inquiry website crafted to highlight services and contact channels.","image":"assets/project-web.png"}'>
           <img class="cover-card__bg" src="assets/project-web.png" alt="Small Business Website" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -328,116 +340,112 @@
     </section>
 
     <!-- ROW 2: VIDEO EDITING (9:16 Coverflow) -->
-    <section class="shelf shelf--video" data-row="video" aria-labelledby="row-video-title">
+    <section class="shelf shelf--video" data-row="video" data-initial-index="0" aria-labelledby="row-video-title">
       <div class="shelf__head">
         <div class="shelf__title-wrap">
           <h2 id="row-video-title">Video Editing</h2>
           <span class="shelf__ratio">9:16</span>
-          <span class="shelf__count">5 Projects</span>
+          <span class="shelf__count">7 Projects</span>
         </div>
-        <div class="shelf__nav">
-          <button class="shelf-arrow" type="button" data-dir="-1" aria-label="Previous Video Editing project">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="shelf-filter">
+          <button class="filter-pill shelf-filter-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="video-project-filter">
+            <span class="shelf-filter-label">All</span>
+            <svg class="profile-pill__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <button class="shelf-arrow" type="button" data-dir="1" aria-label="Next Video Editing project">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          <div class="shelf-filter-menu" id="video-project-filter" role="menu" hidden>
+            <button class="shelf-filter-option is-active" type="button" role="menuitemradio" aria-checked="true" data-project-filter="all">All</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="ai-video-ads">AI Video Ads</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="short-form">Short Form Video</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="ugc">UGC</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="talking-head">Talking Head Edit</button>
+          </div>
         </div>
       </div>
 
-      <div class="coverflow">
-        <article class="cover-card cover-card--v1" data-category="video" data-search="tiktok reels short form capcut vmake" data-project='{"title":"Short-Form Social Reels","category":"Video Editing","status":"Completed","year":"2026","tools":"CapCut • Vmake","desc":"Fast-paced vertical edits with beat-synced cuts, dynamic captions, and retention-focused hooks.","image":"assets/project-video.png"}'>
-          <img class="cover-card__bg" src="assets/project-video.png" alt="Short-Form Social Reels" onerror="this.remove()">
-          <div class="cover-card__scrim"></div>
-          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
-          <div class="cover-card__content">
-            <h3>Social Reels</h3>
-            <p>Beat-synced vertical edits with kinetic captions.</p>
-            <div class="cover-card__actions">
-              <span class="cover-card__cta">WATCH</span>
-              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
-            </div>
-          </div>
-        </article>
+      <div class="coverflow-stage">
+        <button class="shelf-arrow shelf-arrow--prev" type="button" data-dir="-1" aria-label="Previous Video Editing project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
 
-        <article class="cover-card cover-card--v2" data-category="video" data-search="ai presenter avatar heygen elevenlabs voiceover" data-project='{"title":"AI Voice & Avatar Promo","category":"Video Editing","status":"Completed","year":"2026","tools":"HeyGen • ElevenLabs • CapCut","desc":"Explainer and promotional videos pairing natural AI voice synthesis with polished motion overlays.","image":"assets/project-video.png"}'>
-          <img class="cover-card__bg" src="assets/project-video.png" alt="AI Voice & Avatar Promo" onerror="this.remove()">
-          <div class="cover-card__scrim"></div>
-          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
-          <div class="cover-card__content">
-            <h3>AI Promo Edit</h3>
-            <p>AI voiceover &amp; avatar storytelling cut.</p>
-            <div class="cover-card__actions">
-              <span class="cover-card__cta">WATCH</span>
-              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
-            </div>
-          </div>
-        </article>
+        <div class="coverflow">
+          <article class="cover-card cover-card--v1" data-project-types="ai-video-ads" data-category="video" data-search="pure ai video ads video 01" data-project='{"title":"Pure AI Video Ads — VIDEO 01","category":"Video Editing","status":"Pure AI Video Ads","tools":"MP4 • Pure AI Video Ads","desc":"VIDEO 01.mp4 from the PURE AI VIDEO ADS folder.","image":"https://lh3.googleusercontent.com/drive-storage/AJQWtBOL87_Im8_LNwZmH9Hh3AKhcSdbE2iVkPKj4vA1NpPoVdjhFWdiv4ZF_dqXxagoP4pD9Xjtd6L16tE0u17kqCfKks3Jy0orE0VVkKnJ=s190","video":"https://drive.google.com/file/d/1vguQFbGJAOBRIfmwoOLU2t1S17SQQb3m/preview","videoLink":"https://drive.google.com/file/d/1vguQFbGJAOBRIfmwoOLU2t1S17SQQb3m/view"}'>
+            <img class="cover-card__bg" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBOL87_Im8_LNwZmH9Hh3AKhcSdbE2iVkPKj4vA1NpPoVdjhFWdiv4ZF_dqXxagoP4pD9Xjtd6L16tE0u17kqCfKks3Jy0orE0VVkKnJ=s190" alt="Pure AI Video Ads — VIDEO 01" loading="lazy">
+            <div class="cover-card__scrim"></div><span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+            <div class="cover-card__content"><h3>Pure AI Video Ads</h3><p>VIDEO 01.mp4</p><div class="cover-card__actions"><span class="cover-card__cta">WATCH VIDEO</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div></div>
+          </article>
+          <article class="cover-card cover-card--v2" data-project-types="short-form ugc" data-category="video" data-search="short form video ugc video 01" data-project='{"title":"Short Form UGC — VIDEO 01","category":"Video Editing","status":"Short Form Video UGC","tools":"MP4 • Short Form Video UGC","desc":"VIDEO 01.mp4 from the SHORT FORM VIDEO UGC folder.","image":"https://lh3.googleusercontent.com/drive-storage/AJQWtBP0bnwCSPnYlArd80Kf8qlQGvBSvVMmVkP3bK6SbQwzIrfbVEXsA9Yw-XCo9iELfFxh6NDwI2ipFBa0bXPjdGupOS9IV5D7BFvDxdyI=s190","video":"https://drive.google.com/file/d/1bNLeI5X7FEvQK_9GfZWIFAa6Aq3fJS3f/preview","videoLink":"https://drive.google.com/file/d/1bNLeI5X7FEvQK_9GfZWIFAa6Aq3fJS3f/view"}'>
+            <img class="cover-card__bg" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBP0bnwCSPnYlArd80Kf8qlQGvBSvVMmVkP3bK6SbQwzIrfbVEXsA9Yw-XCo9iELfFxh6NDwI2ipFBa0bXPjdGupOS9IV5D7BFvDxdyI=s190" alt="Short Form UGC — VIDEO 01" loading="lazy">
+            <div class="cover-card__scrim"></div><span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+            <div class="cover-card__content"><h3>Short Form UGC</h3><p>VIDEO 01.mp4</p><div class="cover-card__actions"><span class="cover-card__cta">WATCH VIDEO</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div></div>
+          </article>
+          <article class="cover-card cover-card--v3" data-project-types="short-form ugc" data-category="video" data-search="short form video ugc hook 1" data-project='{"title":"Short Form UGC — Hook 1","category":"Video Editing","status":"Short Form Video UGC","tools":"MP4 • Short Form Video UGC","desc":"VID 02 - Hook 1.mp4 from the SHORT FORM VIDEO UGC folder.","image":"https://lh3.googleusercontent.com/drive-storage/AJQWtBOhaduUc5bxxz09izCwfYeOuph84W_s3uvSByTHkoZ8vw_tgOjRJXaukLiC3vtQ4Yrxv6DFM9nxRmXKsK18fpMdgSzudRkx9C-GjeCx=s190","video":"https://drive.google.com/file/d/1cGKQNmx0V3GGmSkF7EB5lwjYRZ0e6PJ7/preview","videoLink":"https://drive.google.com/file/d/1cGKQNmx0V3GGmSkF7EB5lwjYRZ0e6PJ7/view"}'>
+            <img class="cover-card__bg" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBOhaduUc5bxxz09izCwfYeOuph84W_s3uvSByTHkoZ8vw_tgOjRJXaukLiC3vtQ4Yrxv6DFM9nxRmXKsK18fpMdgSzudRkx9C-GjeCx=s190" alt="Short Form UGC — Hook 1" loading="lazy">
+            <div class="cover-card__scrim"></div><span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+            <div class="cover-card__content"><h3>Short Form UGC</h3><p>VID 02 — Hook 1</p><div class="cover-card__actions"><span class="cover-card__cta">WATCH VIDEO</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div></div>
+          </article>
+          <article class="cover-card cover-card--v4" data-project-types="short-form ugc" data-category="video" data-search="short form video ugc hook 2" data-project='{"title":"Short Form UGC — Hook 2","category":"Video Editing","status":"Short Form Video UGC","tools":"MP4 • Short Form Video UGC","desc":"VID 02 - Hook 2.mp4 from the SHORT FORM VIDEO UGC folder.","image":"https://lh3.googleusercontent.com/drive-storage/AJQWtBO7dHmSAG0OxYOXc6bB22IApxK_J1Lajemrfxx15Wke-MEg3n-1zGd7fZMJHAFjnSvKdfC5-lui8QC2_NPz-KyPE4AQXpdB_4UMIdN_=s190","video":"https://drive.google.com/file/d/1Riz9q2j-Aa-uhCcQoJKVWQ0mmQPdOUYq/preview","videoLink":"https://drive.google.com/file/d/1Riz9q2j-Aa-uhCcQoJKVWQ0mmQPdOUYq/view"}'>
+            <img class="cover-card__bg" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBO7dHmSAG0OxYOXc6bB22IApxK_J1Lajemrfxx15Wke-MEg3n-1zGd7fZMJHAFjnSvKdfC5-lui8QC2_NPz-KyPE4AQXpdB_4UMIdN_=s190" alt="Short Form UGC — Hook 2" loading="lazy">
+            <div class="cover-card__scrim"></div><span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+            <div class="cover-card__content"><h3>Short Form UGC</h3><p>VID 02 — Hook 2</p><div class="cover-card__actions"><span class="cover-card__cta">WATCH VIDEO</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div></div>
+          </article>
+          <article class="cover-card cover-card--v5" data-project-types="short-form ugc" data-category="video" data-search="short form video ugc hook 3" data-project='{"title":"Short Form UGC — Hook 3","category":"Video Editing","status":"Short Form Video UGC","tools":"MP4 • Short Form Video UGC","desc":"VID 02 - Hook 3.mp4 from the SHORT FORM VIDEO UGC folder.","image":"https://lh3.googleusercontent.com/drive-storage/AJQWtBNWqM51Bj_h2-iv7x20C4M_KL-ost2Ru0d3GGJO75cE8NqNpxq7vZXLpirgAMt2P7AA-3IFOKyzEyKi85v2HHlkXbud0jc0YKWj9n76=s190","video":"https://drive.google.com/file/d/1VbcL7yyVkUgGXIl7_lHEQ4KFMllaPjgN/preview","videoLink":"https://drive.google.com/file/d/1VbcL7yyVkUgGXIl7_lHEQ4KFMllaPjgN/view"}'>
+            <img class="cover-card__bg" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBNWqM51Bj_h2-iv7x20C4M_KL-ost2Ru0d3GGJO75cE8NqNpxq7vZXLpirgAMt2P7AA-3IFOKyzEyKi85v2HHlkXbud0jc0YKWj9n76=s190" alt="Short Form UGC — Hook 3" loading="lazy">
+            <div class="cover-card__scrim"></div><span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+            <div class="cover-card__content"><h3>Short Form UGC</h3><p>VID 02 — Hook 3</p><div class="cover-card__actions"><span class="cover-card__cta">WATCH VIDEO</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div></div>
+          </article>
+          <article class="cover-card cover-card--v6" data-project-types="short-form ugc" data-category="video" data-search="short form video ugc video 03" data-project='{"title":"Short Form UGC — VIDEO 03","category":"Video Editing","status":"Short Form Video UGC","tools":"MP4 • Short Form Video UGC","desc":"VIDEO 03.mp4 from the SHORT FORM VIDEO UGC folder.","image":"https://lh3.googleusercontent.com/drive-storage/AJQWtBO3xq0xVJiyfUXmkpeKAhgufQfDMKdhRNEBhkDGrI-yN4HiewrAq9kvor0gR07_Qv6H_H0usvrma-Y85DG2pAlGGAy0F0gW_EIGasg=s190","video":"https://drive.google.com/file/d/1rfxl7wJS6nxXHMcEwn8ehwh2oMLYGRjD/preview","videoLink":"https://drive.google.com/file/d/1rfxl7wJS6nxXHMcEwn8ehwh2oMLYGRjD/view"}'>
+            <img class="cover-card__bg" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBO3xq0xVJiyfUXmkpeKAhgufQfDMKdhRNEBhkDGrI-yN4HiewrAq9kvor0gR07_Qv6H_H0usvrma-Y85DG2pAlGGAy0F0gW_EIGasg=s190" alt="Short Form UGC — VIDEO 03" loading="lazy">
+            <div class="cover-card__scrim"></div><span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+            <div class="cover-card__content"><h3>Short Form UGC</h3><p>VIDEO 03.mp4</p><div class="cover-card__actions"><span class="cover-card__cta">WATCH VIDEO</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div></div>
+          </article>
+          <article class="cover-card cover-card--v7" data-project-types="talking-head" data-category="video" data-search="talking head video edit j1014" data-project='{"title":"Talking Head Video Edit — J1014 V1","category":"Video Editing","status":"Talking Head Video Edit","tools":"MP4 • Talking Head Video Edit","desc":"J1014 V1.mp4 from the TALKING HEAD VIDEO EDIT folder.","image":"https://lh3.googleusercontent.com/drive-storage/AJQWtBNk-W0tmI4wUwXkszcZGrx-HrNVxNDsLwRsiNmbQBUYBUAaaVce8LH4GHfcT4rQPzrZXpVD_FeCEQIbWg0_7jW_GHpENaBTc0l4RVnU=s190","video":"https://drive.google.com/file/d/1Bl8bf4Z720_mNbaIXEEBAeOyAl2kma_a/preview","videoLink":"https://drive.google.com/file/d/1Bl8bf4Z720_mNbaIXEEBAeOyAl2kma_a/view"}'>
+            <img class="cover-card__bg" src="https://lh3.googleusercontent.com/drive-storage/AJQWtBNk-W0tmI4wUwXkszcZGrx-HrNVxNDsLwRsiNmbQBUYBUAaaVce8LH4GHfcT4rQPzrZXpVD_FeCEQIbWg0_7jW_GHpENaBTc0l4RVnU=s190" alt="Talking Head Video Edit — J1014 V1" loading="lazy">
+            <div class="cover-card__scrim"></div><span class="cover-card__badge" aria-hidden="true">&#9829;</span>
+            <div class="cover-card__content"><h3>Talking Head Edit</h3><p>J1014 V1.mp4</p><div class="cover-card__actions"><span class="cover-card__cta">WATCH VIDEO</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div></div>
+          </article>
+        </div>
+        <button class="shelf-arrow shelf-arrow--next" type="button" data-dir="1" aria-label="Next Video Editing project">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
 
-        <article class="cover-card cover-card--v3" data-category="video" data-search="creator brand reel capcut elevenlabs higgsfield" data-project='{"title":"Creator Brand Reel","category":"Video Editing","status":"Ongoing","year":"2026","tools":"CapCut • Higgsfield • ElevenLabs","desc":"Flagship vertical showreel highlighting transitions, sound design, and visual pacing.","image":"assets/project-video.png"}'>
-          <img class="cover-card__bg" src="assets/project-video.png" alt="Creator Brand Reel" onerror="this.remove()">
-          <div class="cover-card__scrim"></div>
-          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
-          <div class="cover-card__content">
-            <h3>Creator Reel</h3>
-            <p>Vertical showreel with smooth transitions &amp; audio polish.</p>
-            <div class="cover-card__actions">
-              <span class="cover-card__cta">WATCH</span>
-              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="cover-card cover-card--v4" data-category="video" data-search="cinematic higgsfield visual storytelling" data-project='{"title":"Cinematic Concept Cut","category":"Video Editing","status":"Ongoing","year":"2026","tools":"Higgsfield • CapCut","desc":"Experimental visual storytelling combining AI-generated motion shots with atmospheric color grading.","image":"assets/project-video.png"}'>
-          <img class="cover-card__bg" src="assets/project-video.png" alt="Cinematic Concept Cut" onerror="this.remove()">
-          <div class="cover-card__scrim"></div>
-          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
-          <div class="cover-card__content">
-            <h3>Cinematic Cut</h3>
-            <p>Atmospheric motion shots and moody grading.</p>
-            <div class="cover-card__actions">
-              <span class="cover-card__cta">WATCH</span>
-              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="cover-card cover-card--v5" data-category="video" data-search="youtube shorts highlight storytelling capcut vmake" data-project='{"title":"Shorts Highlight Edit","category":"Video Editing","status":"Completed","year":"2025","tools":"CapCut • Vmake","desc":"Punchy vertical highlight clips edited with clean B-roll pacing and sound effects.","image":"assets/project-video.png"}'>
-          <img class="cover-card__bg" src="assets/project-video.png" alt="Shorts Highlight Edit" onerror="this.remove()">
-          <div class="cover-card__scrim"></div>
-          <span class="cover-card__badge" aria-hidden="true">&#9829;</span>
-          <div class="cover-card__content">
-            <h3>Shorts Highlight</h3>
-            <p>Fast-paced B-roll cuts for short-form feeds.</p>
-            <div class="cover-card__actions">
-              <span class="cover-card__cta">WATCH</span>
-              <span class="cover-card__play" aria-hidden="true">&#9654;</span>
-            </div>
-          </div>
-        </article>
+      <div class="shelf__grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" hidden></div>
+      <div class="shelf__footer">
+        <button class="shelf-expand-btn" type="button" aria-expanded="false">EXPAND</button>
       </div>
     </section>
 
     <!-- ROW 3: GRAPHICS (4:5 Coverflow) -->
-    <section class="shelf shelf--graphics" data-row="graphics" aria-labelledby="row-graphics-title">
+    <section class="shelf shelf--graphics" data-row="graphics" data-initial-index="5" aria-labelledby="row-graphics-title">
       <div class="shelf__head">
         <div class="shelf__title-wrap">
           <h2 id="row-graphics-title">Graphics</h2>
           <span class="shelf__ratio">4:5</span>
-          <span class="shelf__count">5 Projects</span>
+          <span class="shelf__count">7 Projects</span>
         </div>
-        <div class="shelf__nav">
-          <button class="shelf-arrow" type="button" data-dir="-1" aria-label="Previous Graphics project">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="shelf-filter">
+          <button class="filter-pill shelf-filter-btn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="graphics-project-filter">
+            <span class="shelf-filter-label">All</span>
+            <svg class="profile-pill__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <button class="shelf-arrow" type="button" data-dir="1" aria-label="Next Graphics project">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
+          <div class="shelf-filter-menu" id="graphics-project-filter" role="menu" hidden>
+            <button class="shelf-filter-option is-active" type="button" role="menuitemradio" aria-checked="true" data-project-filter="all">All</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="client-logo-commission">Client Logo Commission</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="merchant-partner-ads">Merchant Partner Ads</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="ui-mockups">UI Mockups</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="brand-poster">Brand Poster</button>
+            <button class="shelf-filter-option" type="button" role="menuitemradio" aria-checked="false" data-project-filter="other-graphics">Other Graphics</button>
+          </div>
         </div>
       </div>
 
+      <div class="coverflow-stage">
+        <button class="shelf-arrow shelf-arrow--prev" type="button" data-dir="-1" aria-label="Previous Graphics project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
       <div class="coverflow">
-        <article class="cover-card cover-card--g1" data-category="graphics" data-search="social media carousel instagram graphics canva" data-project='{"title":"Social Carousel Pack","category":"Graphics","status":"Completed","year":"2026","tools":"Canva • Figma","desc":"Scroll-stopping Instagram and Facebook carousel templates designed for consistent visual branding.","image":"assets/project-graphics.png"}'>
+        <article class="cover-card cover-card--g1" data-project-types="other-graphics" data-category="graphics" data-search="social media carousel instagram graphics canva" data-project='{"title":"Social Carousel Pack","category":"Graphics","status":"Completed","year":"2026","tools":"Canva • Figma","desc":"Scroll-stopping Instagram and Facebook carousel templates designed for consistent visual branding.","image":"assets/project-graphics.png"}'>
           <img class="cover-card__bg" src="assets/project-graphics.png" alt="Social Carousel Pack" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -451,7 +459,7 @@
           </div>
         </article>
 
-        <article class="cover-card cover-card--g2" data-category="graphics" data-search="ui prototype wireframe mockup figma" data-project='{"title":"Web & App UI Mockups","category":"Graphics","status":"Completed","year":"2025","tools":"Figma","desc":"High-fidelity interface prototypes and component libraries designed before front-end implementation.","image":"assets/project-graphics.png"}'>
+        <article class="cover-card cover-card--g2" data-project-types="ui-mockups" data-category="graphics" data-search="ui prototype wireframe mockup figma" data-project='{"title":"Web & App UI Mockups","category":"Graphics","status":"Completed","year":"2025","tools":"Figma","desc":"High-fidelity interface prototypes and component libraries designed before front-end implementation.","image":"assets/project-graphics.png"}'>
           <img class="cover-card__bg" src="assets/project-graphics.png" alt="Web & App UI Mockups" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -465,7 +473,7 @@
           </div>
         </article>
 
-        <article class="cover-card cover-card--g3" data-category="graphics" data-search="brand identity logo poster figma canva" data-project='{"title":"Brand Identity & Posters","category":"Graphics","status":"Completed","year":"2026","tools":"Figma • Canva","desc":"Custom typography, color systems, and promotional poster layouts crafted for digital campaigns.","image":"assets/project-graphics.png"}'>
+        <article class="cover-card cover-card--g3" data-project-types="brand-poster" data-category="graphics" data-search="brand identity logo poster figma canva" data-project='{"title":"Brand Identity & Posters","category":"Graphics","status":"Completed","year":"2026","tools":"Figma • Canva","desc":"Custom typography, color systems, and promotional poster layouts crafted for digital campaigns.","image":"assets/project-graphics.png"}'>
           <img class="cover-card__bg" src="assets/project-graphics.png" alt="Brand Identity & Posters" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -479,7 +487,7 @@
           </div>
         </article>
 
-        <article class="cover-card cover-card--g4" data-category="graphics" data-search="youtube thumbnail cover art graphics canva" data-project='{"title":"Thumbnail & Cover Art","category":"Graphics","status":"Completed","year":"2026","tools":"Canva • Figma","desc":"High-contrast video thumbnails and channel banner visuals built to stand out in feeds.","image":"assets/project-graphics.png"}'>
+        <article class="cover-card cover-card--g4" data-project-types="other-graphics" data-category="graphics" data-search="youtube thumbnail cover art graphics canva" data-project='{"title":"Thumbnail & Cover Art","category":"Graphics","status":"Completed","year":"2026","tools":"Canva • Figma","desc":"High-contrast video thumbnails and channel banner visuals built to stand out in feeds.","image":"assets/project-graphics.png"}'>
           <img class="cover-card__bg" src="assets/project-graphics.png" alt="Thumbnail & Cover Art" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -493,7 +501,7 @@
           </div>
         </article>
 
-        <article class="cover-card cover-card--g5" data-category="graphics" data-search="event flyer poster print digital graphics canva" data-project='{"title":"Event & Merch Flyers","category":"Graphics","status":"Upcoming","year":"2026","tools":"Canva • Figma","desc":"Promotional event flyers and merchandise graphics combining neon accents with clean hierarchy.","image":"assets/project-graphics.png"}'>
+        <article class="cover-card cover-card--g5" data-project-types="other-graphics" data-category="graphics" data-search="event flyer poster print digital graphics canva" data-project='{"title":"Event & Merch Flyers","category":"Graphics","status":"Upcoming","year":"2026","tools":"Canva • Figma","desc":"Promotional event flyers and merchandise graphics combining neon accents with clean hierarchy.","image":"assets/project-graphics.png"}'>
           <img class="cover-card__bg" src="assets/project-graphics.png" alt="Event & Merch Flyers" onerror="this.remove()">
           <div class="cover-card__scrim"></div>
           <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
@@ -506,6 +514,36 @@
             </div>
           </div>
         </article>
+        <article class="cover-card cover-card--g6" data-project-types="client-logo-commission" data-category="graphics" data-search="client paid commission logo brand identity logo design" data-project='{"title":"Client-Commissioned Logo","category":"Graphics","status":"Paid client commission","year":"2026","tools":"Logo Design • Client Project","desc":"A logo design commissioned and paid for by a client. The finished logo artwork is available in the attached PDF.","image":"assets/project-graphics.png","pdf":"assets/projects/graphics/client-logo-commission.pdf"}'>
+          <iframe class="cover-card__bg cover-card__pdf" src="assets/projects/graphics/client-logo-commission.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0" title="Client-commissioned logo design preview" loading="lazy" tabindex="-1"></iframe>
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Client Logo Commission</h3>
+            <p>Paid logo design commission for a client.</p>
+            <div class="cover-card__actions"><span class="cover-card__cta">VIEW LOGO PDF</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div>
+          </div>
+        </article>
+
+        <article class="cover-card cover-card--g7" data-project-types="merchant-partner-ads" data-category="graphics" data-search="highly succeed inc internship e-commerce ecommerce merchant partners portrait ads advertising" data-project='{"title":"Merchant Partner Portrait Ads","category":"Graphics","status":"Internship project • Highly Succeed Inc. • E-commerce Department","year":"2026","tools":"Portrait Ads • E-commerce Internship","desc":"Portrait-format advertisements for Merchant Partners, assigned during my internship in the E-commerce Department at Highly Succeed Inc.","image":"assets/project-graphics.png","pdf":"assets/projects/graphics/merchant-partner-portrait-ads.pdf"}'>
+          <iframe class="cover-card__bg cover-card__pdf" src="assets/projects/graphics/merchant-partner-portrait-ads.pdf#page=1&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0" title="Merchant Partner portrait advertisements preview" loading="lazy" tabindex="-1"></iframe>
+          <div class="cover-card__scrim"></div>
+          <span class="cover-card__badge" aria-hidden="true">&#10022;</span>
+          <div class="cover-card__content">
+            <h3>Merchant Partner Ads</h3>
+            <p>Portrait ads assigned during my Highly Succeed Inc. e-commerce internship.</p>
+            <div class="cover-card__actions"><span class="cover-card__cta">VIEW ADS PDF</span><span class="cover-card__play" aria-hidden="true">&#9654;</span></div>
+          </div>
+        </article>
+      </div>
+        <button class="shelf-arrow shelf-arrow--next" type="button" data-dir="1" aria-label="Next Graphics project">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <div class="shelf__grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" hidden></div>
+      <div class="shelf__footer">
+        <button class="shelf-expand-btn" type="button" aria-expanded="false">EXPAND</button>
       </div>
     </section>
   </div>
@@ -538,6 +576,7 @@
     <div class="modal__scroll">
       <div class="modal__media">
         <img id="modal-img" src="assets/project-web.png" alt="" onerror="this.style.display='none'">
+        <iframe class="modal__document" id="modal-document-preview" title="Project artwork PDF preview" hidden></iframe>
       </div>
       <div class="modal__body">
         <div class="modal__gallery" id="modal-gallery" hidden></div>
@@ -549,6 +588,7 @@
         <p class="modal__tools" id="modal-tools"></p>
         <p class="modal__desc" id="modal-desc"></p>
         <ul class="modal__contribs" id="modal-contribs" hidden></ul>
+        <a class="btn-watch" id="modal-pdf-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Open artwork PDF</a>
         <div class="modal__actions">
           <a class="btn-watch" href="index.html#contact">Inquire About This</a>
           <button class="btn-secondary" type="button" data-close-modal>Close</button>

@@ -18,10 +18,14 @@
   var modalDesc = document.getElementById('modal-desc');
   var modalGallery = document.getElementById('modal-gallery');
   var modalContribs = document.getElementById('modal-contribs');
+  var modalPdfLink = document.getElementById('modal-pdf-link');
+  var modalDocumentPreview = document.getElementById('modal-document-preview');
+  var modalMedia = document.querySelector('.modal__media');
 
   var activeFilter = 'all';
   var lockedFilter = null;
   var shelfState = {};
+  var activeProjectFilters = {};
 
   function setMenuOpen(open) {
     if (!profileMenu || !profileBtn || lockedFilter) return;
@@ -38,7 +42,10 @@
     if (!n) return;
 
     if (resetCenter || typeof shelfState[rowKey] !== 'number' || shelfState[rowKey] >= n) {
-      shelfState[rowKey] = Math.floor(n / 2);
+      var initialIndex = parseInt(row.getAttribute('data-initial-index'), 10);
+      shelfState[rowKey] = Number.isFinite(initialIndex)
+        ? Math.min(initialIndex, n - 1)
+        : Math.floor(n / 2);
     }
     var active = shelfState[rowKey];
 
@@ -70,11 +77,14 @@
       var rowAllowed = activeFilter === 'all' || rowCat === activeFilter;
       var rowCards = Array.prototype.slice.call(row.querySelectorAll('.cover-card'));
       var gridCards = Array.prototype.slice.call(row.querySelectorAll('.shelf__grid .project-card'));
+      var projectTypeFilter = activeProjectFilters[rowCat] || 'all';
       var rowVisible = 0;
 
       rowCards.forEach(function (card, idx) {
         var text = (card.textContent + ' ' + (card.getAttribute('data-search') || '')).toLowerCase();
-        var show = rowAllowed && (!query || text.indexOf(query) !== -1);
+        var projectTypes = (card.getAttribute('data-project-types') || '').split(/\s+/);
+        var typeAllowed = projectTypeFilter === 'all' || projectTypes.indexOf(projectTypeFilter) !== -1;
+        var show = rowAllowed && typeAllowed && (!query || text.indexOf(query) !== -1);
         card.hidden = !show;
         if (gridCards[idx]) gridCards[idx].hidden = !show;
         if (show) {
@@ -103,10 +113,61 @@
     applyFilters();
   }
 
+  function setProjectTypeFilter(row, nextFilter) {
+    var rowKey = row.getAttribute('data-row');
+    var filterWrap = row.querySelector('.shelf-filter');
+    if (!filterWrap) return;
+    activeProjectFilters[rowKey] = nextFilter || 'all';
+    filterWrap.querySelectorAll('[data-project-filter]').forEach(function (option) {
+      var active = option.getAttribute('data-project-filter') === activeProjectFilters[rowKey];
+      option.classList.toggle('is-active', active);
+      option.setAttribute('aria-checked', active ? 'true' : 'false');
+      if (active) {
+        var label = filterWrap.querySelector('.shelf-filter-label');
+        if (label) label.textContent = option.textContent.trim();
+      }
+    });
+    var menu = filterWrap.querySelector('.shelf-filter-menu');
+    var button = filterWrap.querySelector('.shelf-filter-btn');
+    if (menu) menu.hidden = true;
+    if (button) button.setAttribute('aria-expanded', 'false');
+    applyFilters();
+  }
+
+  rows.forEach(function (row) {
+    var filterWrap = row.querySelector('.shelf-filter');
+    if (!filterWrap) return;
+    activeProjectFilters[row.getAttribute('data-row')] = 'all';
+    var button = filterWrap.querySelector('.shelf-filter-btn');
+    var menu = filterWrap.querySelector('.shelf-filter-menu');
+    if (!button || !menu) return;
+
+    button.addEventListener('click', function () {
+      var open = menu.hidden;
+      document.querySelectorAll('.shelf-filter-menu').forEach(function (otherMenu) {
+        otherMenu.hidden = true;
+      });
+      document.querySelectorAll('.shelf-filter-btn').forEach(function (otherButton) {
+        otherButton.setAttribute('aria-expanded', 'false');
+      });
+      menu.hidden = !open;
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    menu.querySelectorAll('[data-project-filter]').forEach(function (option) {
+      option.addEventListener('click', function () {
+        setProjectTypeFilter(row, option.getAttribute('data-project-filter'));
+      });
+    });
+  });
+
   function openModal(data) {
     if (!modal || !data) return;
+    var hasPdf = !!data.pdf;
+    var hasVideo = !!data.video;
+    var hasEmbeddedMedia = hasPdf || hasVideo;
     if (modalImg) {
-      if (data.image) {
+      if (data.image && !hasEmbeddedMedia) {
         modalImg.style.display = '';
         modalImg.src = data.image;
         modalImg.alt = data.title || 'Project preview';
@@ -114,11 +175,32 @@
         modalImg.style.display = 'none';
       }
     }
+    if (modalDocumentPreview) {
+      modalDocumentPreview.hidden = !hasEmbeddedMedia;
+      if (hasPdf) modalDocumentPreview.src = data.pdf;
+      else if (hasVideo) modalDocumentPreview.src = data.video;
+      else modalDocumentPreview.removeAttribute('src');
+      modalDocumentPreview.title = (data.title || 'Project') + (hasVideo ? ' video player' : ' document preview');
+    }
+    if (modalMedia) {
+      modalMedia.classList.toggle('modal__media--document', hasPdf);
+      modalMedia.classList.toggle('modal__media--video', hasVideo);
+    }
     if (modalCategory) modalCategory.textContent = (data.category || '').replace(/\s*•\s*Featured$/, '');
     if (modalStatus) modalStatus.textContent = data.status || data.year || 'Showcase';
     if (modalTitle) modalTitle.textContent = data.title || '';
     if (modalTools) modalTools.textContent = data.tools || data.meta || '';
     if (modalDesc) modalDesc.textContent = data.desc || '';
+    if (modalPdfLink) {
+      modalPdfLink.hidden = !hasEmbeddedMedia;
+      if (hasVideo) {
+        modalPdfLink.href = data.videoLink || data.video;
+        modalPdfLink.textContent = 'Watch video in Google Drive';
+      } else if (hasPdf) {
+        modalPdfLink.href = data.pdf;
+        modalPdfLink.textContent = 'Open artwork PDF';
+      }
+    }
 
     if (modalGallery) {
       if (data.gallery && data.gallery.length > 1) {
@@ -195,12 +277,15 @@
         if (!data) return '';
         var caseNum = 'CASE // ' + String(idx + 1).padStart(3, '0');
         var categoryLabel = (data.category || 'PROJECT').toUpperCase();
+        var previewMarkup = data.pdf
+          ? '<iframe src="' + escapeHtml(data.pdf + '#page=1&toolbar=0&navpanes=0&scrollbar=0') + '" title="' + escapeHtml(data.title) + ' preview" class="cover-card__pdf" loading="lazy" tabindex="-1"></iframe>'
+          : '<img src="' + escapeHtml(data.image) + '" alt="' + escapeHtml(data.title) + '" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />';
         var toolsText = (data.tools || '').replace(/\s*•\s*/g, ', ');
         return (
           '<article data-card-index="' + idx + '" class="tech-card project-card cursor-pointer group">' +
             '<div>' +
               '<div class="relative aspect-[16/10] bg-white dark:bg-zinc-950 border-b border-gray-200 dark:border-zinc-800 overflow-hidden">' +
-                '<img src="' + escapeHtml(data.image) + '" alt="' + escapeHtml(data.title) + '" class="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />' +
+                previewMarkup +
                 '<div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm border border-gray-200 dark:border-zinc-700 font-mono text-[10px] font-bold uppercase text-obsidian dark:text-white">' + escapeHtml(caseNum) + '</div>' +
                 '<div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-obsidian dark:bg-white text-white dark:text-obsidian font-mono text-[10px] font-bold uppercase">' + escapeHtml(categoryLabel) + '</div>' +
               '</div>' +
@@ -320,11 +405,20 @@
 
   document.addEventListener('click', function (e) {
     if (profileWrap && !profileWrap.contains(e.target)) setMenuOpen(false);
+    document.querySelectorAll('.shelf-filter').forEach(function (filterWrap) {
+      if (filterWrap.contains(e.target)) return;
+      var menu = filterWrap.querySelector('.shelf-filter-menu');
+      var button = filterWrap.querySelector('.shelf-filter-btn');
+      if (menu) menu.hidden = true;
+      if (button) button.setAttribute('aria-expanded', 'false');
+    });
   });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
       setMenuOpen(false);
+      document.querySelectorAll('.shelf-filter-menu').forEach(function (menu) { menu.hidden = true; });
+      document.querySelectorAll('.shelf-filter-btn').forEach(function (button) { button.setAttribute('aria-expanded', 'false'); });
       closeModal();
     }
   });
@@ -342,6 +436,20 @@
       var titles = { web: 'Web Dev', video: 'Video Editing', graphics: 'Graphics' };
       document.title = titles[lockedFilter] + ' Projects | Jean Ramirez';
       setFilter(lockedFilter);
+      var categoryRow = rows.filter(function (row) {
+        return row.getAttribute('data-row') === lockedFilter;
+      })[0];
+      if (categoryRow) {
+        var categoryCoverflow = categoryRow.querySelector('.coverflow-stage');
+        var categoryGrid = categoryRow.querySelector('.shelf__grid');
+        var categoryExpandBtn = categoryRow.querySelector('.shelf-expand-btn');
+        if (categoryCoverflow && categoryGrid && categoryExpandBtn) {
+          categoryRow.classList.add('is-expanded');
+          categoryCoverflow.hidden = true;
+          categoryGrid.hidden = false;
+          categoryExpandBtn.setAttribute('aria-expanded', 'true');
+        }
+      }
       return;
     }
   }
