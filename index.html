@@ -39,7 +39,7 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=profile-card-placement" />
+  <link rel="stylesheet" href="styles.css?v=certificate-viewer" />
 </head>
 <body class="font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
 
@@ -350,6 +350,16 @@
       </div>
     </section>
 
+    <div class="credential-viewer" id="credentialViewer" role="dialog" aria-modal="true" aria-labelledby="credentialViewerTitle" hidden>
+      <div class="credential-viewer__panel">
+        <div class="credential-viewer__toolbar">
+          <h2 id="credentialViewerTitle">Certificate Preview</h2>
+          <button class="credential-viewer__close" id="credentialViewerClose" type="button" aria-label="Close certificate preview">&times;</button>
+        </div>
+        <img class="credential-viewer__image" id="credentialViewerImage" src="" alt="" />
+      </div>
+    </div>
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
     </div>
@@ -578,9 +588,35 @@
       </div>
 
       <div class="credential-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" data-credential-panel="certificates" hidden>
-        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 01</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Certificate title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the issuing organization and year here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Certificate file to be added</span></article>
-        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 02</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Certificate title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the issuing organization and year here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Certificate file to be added</span></article>
-        <article class="tech-card min-h-[190px]"><div><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 03</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-4">Certificate title</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Placeholder &mdash; add the issuing organization and year here.</p></div><span class="font-mono text-[10px] uppercase tracking-widest text-techgray pt-5 border-t border-gray-200 dark:border-zinc-800">Certificate file to be added</span></article>
+        <article class="tech-card credential-card">
+          <a class="credential-card__preview" href="assets/credentials/hsi-web-development-internship.jpg" target="_blank" rel="noopener noreferrer" aria-label="Open Web Development Internship certificate">
+            <img src="assets/credentials/hsi-web-development-internship.jpg" alt="Certificate of completion for 486-hour Web Development Internship at Highly Succeed Inc." loading="lazy" />
+          </a>
+          <div class="credential-card__body"><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 01</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-3">Web Development Internship</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">486-hour On-the-Job Training Program at Highly Succeed Inc. &bull; April 6&ndash;June 24, 2026</p></div>
+          <a class="credential-card__link" href="assets/credentials/hsi-web-development-internship.jpg" target="_blank" rel="noopener noreferrer">VIEW CERTIFICATE <span aria-hidden="true">&nearr;</span></a>
+        </article>
+        <article class="tech-card credential-card">
+          <a class="credential-card__preview" href="assets/credentials/cursa-html-course.png" target="_blank" rel="noopener noreferrer" aria-label="Open HTML course certificate">
+            <img src="assets/credentials/cursa-html-course.png" alt="Cursa certificate for completing the HTML course" loading="lazy" />
+          </a>
+          <div class="credential-card__body"><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 02</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-3">HTML</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Cursa &bull; 1 hour 34 minutes &bull; Completed July 6, 2026</p></div>
+          <a class="credential-card__link" href="assets/credentials/cursa-html-course.png" target="_blank" rel="noopener noreferrer">VIEW CERTIFICATE <span aria-hidden="true">&nearr;</span></a>
+        </article>
+        <article class="tech-card credential-card">
+          <a class="credential-card__preview" href="assets/credentials/cursa-programming-logic.png" target="_blank" rel="noopener noreferrer" aria-label="Open Programming Logic Foundations certificate">
+            <img src="assets/credentials/cursa-programming-logic.png" alt="Cursa certificate for Programming Logic Foundations: Thinking Like a Programmer" loading="lazy" />
+          </a>
+          <div class="credential-card__body"><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 03</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-3">Programming Logic Foundations</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Thinking Like a Programmer &bull; Cursa &bull; Completed June 26, 2026</p></div>
+          <a class="credential-card__link" href="assets/credentials/cursa-programming-logic.png" target="_blank" rel="noopener noreferrer">VIEW SIGNED CERTIFICATE <span aria-hidden="true">&nearr;</span></a>
+          <a class="credential-card__link" href="assets/credentials/cursa-programming-logic-alternate.png" target="_blank" rel="noopener noreferrer">VIEW ALTERNATE COPY <span aria-hidden="true">&nearr;</span></a>
+        </article>
+        <article class="tech-card credential-card">
+          <a class="credential-card__preview" href="assets/credentials/cursa-figma-ui-design.png" target="_blank" rel="noopener noreferrer" aria-label="Open Figma UI Design certificate">
+            <img src="assets/credentials/cursa-figma-ui-design.png" alt="Cursa certificate for Figma UI Design in 24 Minutes" loading="lazy" />
+          </a>
+          <div class="credential-card__body"><span class="font-mono text-xs font-bold text-techgray">CERTIFICATE // 04</span><h3 class="font-display font-bold text-2xl uppercase tracking-tight mt-3">Figma UI Design in 24 Minutes</h3><p class="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-2">Cursa &bull; Completed February 14, 2026</p></div>
+          <a class="credential-card__link" href="assets/credentials/cursa-figma-ui-design.png" target="_blank" rel="noopener noreferrer">VIEW CERTIFICATE <span aria-hidden="true">&nearr;</span></a>
+        </article>
       </div>
     </section>
 
@@ -799,6 +835,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=profile-card-layout"></script>
+  <script src="script.js?v=certificate-viewer"></script>
 </body>
 </html>

@@ -60,6 +60,52 @@
   });
 })();
 
+// Certificate image viewer with an explicit close control
+(function () {
+  var viewer = document.getElementById('credentialViewer');
+  var image = document.getElementById('credentialViewerImage');
+  var title = document.getElementById('credentialViewerTitle');
+  var closeButton = document.getElementById('credentialViewerClose');
+  if (!viewer || !image || !title || !closeButton) return;
+
+  var returnFocusTo = null;
+
+  function closeViewer() {
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    document.body.classList.remove('credential-viewer-open');
+    image.removeAttribute('src');
+    if (returnFocusTo) returnFocusTo.focus();
+  }
+
+  document.querySelectorAll('.credential-card__preview, .credential-card__link').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      var card = link.closest('.credential-card');
+      var cardImage = card && card.querySelector('.credential-card__preview img');
+      var previewImage = cardImage ? cardImage.getAttribute('src') : link.getAttribute('href');
+      if (link.classList.contains('credential-card__link') && link.getAttribute('href')) {
+        previewImage = link.getAttribute('href');
+      }
+      image.src = previewImage;
+      image.alt = cardImage ? cardImage.alt : 'Certificate preview';
+      title.textContent = card && card.querySelector('h3') ? card.querySelector('h3').textContent : 'Certificate Preview';
+      returnFocusTo = link;
+      viewer.hidden = false;
+      document.body.classList.add('credential-viewer-open');
+      closeButton.focus();
+    });
+  });
+
+  closeButton.addEventListener('click', closeViewer);
+  viewer.addEventListener('click', function (event) {
+    if (event.target === viewer) closeViewer();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeViewer();
+  });
+})();
+
 // Footer year
 var yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
