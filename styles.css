@@ -1072,3 +1072,62 @@ html.dark .icon-dark-invert {
     animation: none;
   }
 }
+
+/* Horizontal work history rows */
+.experience-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.experience-card {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.4fr) minmax(13rem, 0.9fr);
+  align-items: center;
+  gap: 2rem;
+  padding: 1.5rem 2rem;
+}
+.experience-card__identity,
+.experience-card__contributions,
+.experience-card__skills {
+  min-width: 0;
+}
+.experience-card__skills {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-left: 1px solid var(--border-color);
+  padding-left: 1.5rem;
+}
+.experience-card .capability-list {
+  margin-bottom: 0;
+}
+.experience-card--compact {
+  grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 2.3fr);
+}
+
+@media (max-width: 1023px) {
+  .experience-card,
+  .experience-card--compact {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr);
+    gap: 1.5rem;
+  }
+  .experience-card__skills {
+    grid-column: 1 / -1;
+    border-left: 0;
+    border-top: 1px solid var(--border-color);
+    padding: 1.25rem 0 0;
+  }
+}
+
+@media (max-width: 639px) {
+  .experience-card,
+  .experience-card--compact {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1.25rem;
+  }
+  .experience-card__skills {
+    grid-column: auto;
+  }
+}
