@@ -129,12 +129,13 @@
       </a>
 
       <!-- Desktop Nav Links -->
-      <nav class="hidden md:flex items-center gap-7 font-mono text-xs tracking-widest uppercase" aria-label="Main">
+      <nav class="hidden xl:flex items-center gap-7 font-mono text-xs tracking-widest uppercase" aria-label="Main">
         <a href="#about" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">01. About</a>
         <a href="#services" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">02. Capabilities</a>
         <a href="#work" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">04. Works</a>
-        <a href="#credentials" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">05. Credentials</a>
-        <a href="#contact" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">06. Contact</a>
+        <a href="#experience" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">05. Experience</a>
+        <a href="#credentials" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">06. Credentials</a>
+        <a href="#contact" class="nav__link text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white transition-colors py-2">07. Contact</a>
       </nav>
 
       <!-- Right Controls: Mode Toggle + Download CV + Mobile Menu -->
@@ -168,7 +169,7 @@
           id="mobileMenuBtn"
           type="button"
           aria-label="Open Navigation Menu"
-          class="md:hidden p-2.5 rounded-lg border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900"
+          class="xl:hidden p-2.5 rounded-lg border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -178,12 +179,13 @@
     </div>
 
     <!-- Mobile Dropdown Navigation -->
-    <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#0A0A0C] px-4 py-4 space-y-2 font-mono text-xs uppercase tracking-widest">
+    <div id="mobileMenu" class="hidden xl:hidden border-t border-gray-200 dark:border-zinc-800 bg-white dark:bg-[#0A0A0C] px-4 py-4 space-y-2 font-mono text-xs uppercase tracking-widest">
       <a href="#about" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">01. About</a>
       <a href="#services" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">02. Capabilities</a>
       <a href="#work" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">04. Works</a>
-      <a href="#credentials" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">05. Credentials</a>
-      <a href="#contact" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">06. Contact</a>
+      <a href="#experience" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">05. Experience</a>
+      <a href="#credentials" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">06. Credentials</a>
+      <a href="#contact" class="block py-2.5 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-zinc-900">07. Contact</a>
       <a href="assets/Ramirez_Resume_General.pdf" download class="block py-2.5 px-3 rounded-lg bg-obsidian dark:bg-white text-white dark:text-obsidian font-bold text-center">Download CV</a>
     </div>
   </header>
@@ -539,7 +541,85 @@
       <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
     </div>
 
-    <!-- 5. CREDENTIALS SECTION -->
+    <!-- 5. PROFESSIONAL EXPERIENCE SECTION -->
+    <section id="experience" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-14">
+        <div>
+          <span class="font-mono text-xs tracking-widest uppercase text-techgray block mb-2">WORK HISTORY // INTERNSHIPS</span>
+          <h2 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl uppercase tracking-tight leading-none">PROFESSIONAL EXPERIENCE</h2>
+        </div>
+        <p class="font-mono text-xs text-techgray max-w-sm uppercase tracking-wider">HIGHLY SUCCEED // MARCH — JUNE 2026</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+        <article class="tech-card">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700">IT EXPERIENCE</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-techgray">REMOTE · 4 MONTHS</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-widest text-techgray mb-2">HIGHLY SUCCEED</p>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight">WEB DEVELOPER INTERN</h3>
+            <p class="font-mono text-[11px] text-techgray mt-2 mb-6">MARCH 2026 — JUNE 2026</p>
+            <h4 class="font-mono text-xs font-bold uppercase tracking-widest mb-3">KEY CONTRIBUTIONS</h4>
+            <ul class="capability-list text-gray-700 dark:text-gray-300 font-medium mb-6">
+              <li class="capability-item"><span class="capability-dot"></span><span>Developed backend features and API integrations for HRIS.</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Added features to the Admin and Employee portals.</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Designed and implemented the Performance Management module.</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Developed the Employee Analytics Dashboard and conducted QA testing.</span></li>
+            </ul>
+          </div>
+          <div class="pt-5 border-t border-gray-200 dark:border-zinc-800">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-techgray mb-3">SKILLS</span>
+            <div class="stack-pills-wrap">
+              <span class="stack-pill">Backend Development</span><span class="stack-pill">API Integration</span><span class="stack-pill">HRIS</span><span class="stack-pill">Quality Assurance</span><span class="stack-pill">System Development</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tech-card">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700">E-COMMERCE</span>
+              <span class="font-mono text-[10px] uppercase tracking-wider text-techgray">REMOTE · 4 MONTHS</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-widest text-techgray mb-2">HIGHLY SUCCEED</p>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight">E-COMMERCE INTERN</h3>
+            <p class="font-mono text-[11px] text-techgray mt-2 mb-6">MARCH 2026 — JUNE 2026</p>
+            <h4 class="font-mono text-xs font-bold uppercase tracking-widest mb-3">KEY CONTRIBUTIONS</h4>
+            <ul class="capability-list text-gray-700 dark:text-gray-300 font-medium mb-6">
+              <li class="capability-item"><span class="capability-dot"></span><span>Performed QA checks on e-commerce catalog listings.</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Identified and documented 100+ potential merchant partners across Metro Manila.</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Created marketing posters and promotional content.</span></li>
+              <li class="capability-item"><span class="capability-dot"></span><span>Conducted lead-generation call-outs and communicated with potential merchants for Unleash Animall.</span></li>
+            </ul>
+          </div>
+          <div class="pt-5 border-t border-gray-200 dark:border-zinc-800">
+            <span class="block font-mono text-[10px] uppercase tracking-widest text-techgray mb-3">SKILLS</span>
+            <div class="stack-pills-wrap">
+              <span class="stack-pill">E-commerce QA</span><span class="stack-pill">Lead Generation</span><span class="stack-pill">Merchant Acquisition</span><span class="stack-pill">Canva</span><span class="stack-pill">Communication</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tech-card">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+              <span class="font-mono text-xs font-bold px-3 py-1.5 rounded-md bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700">ADDITIONAL RESPONSIBILITY</span>
+            </div>
+            <p class="font-mono text-xs uppercase tracking-widest text-techgray mb-2">HIGHLY SUCCEED</p>
+            <h3 class="font-display font-bold text-2xl sm:text-3xl uppercase tracking-tight">DTR CHECKER INTERN</h3>
+            <p class="font-mono text-[11px] text-techgray mt-2 mb-6">MARCH — JUNE 2026</p>
+            <h4 class="font-mono text-xs font-bold uppercase tracking-widest mb-3">RESPONSIBILITY</h4>
+            <ul class="capability-list text-gray-700 dark:text-gray-300 font-medium">
+              <li class="capability-item"><span class="capability-dot"></span><span>Managed and verified intern attendance, overtime, leave, and absence records.</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. CREDENTIALS SECTION -->
     <section id="credentials" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
         <div>
@@ -619,7 +699,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="h-px bg-gray-200 dark:bg-zinc-800 w-full"></div>
     </div>
-    <!-- 6. CONTACT SECTION -->
+    <!-- 7. CONTACT SECTION -->
     <section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
