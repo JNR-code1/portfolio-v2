@@ -536,31 +536,9 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   render();
 })();
 
-// Copy Email & Contact Form
+// Contact Form
 (function () {
-  var TO = 'jeanramirez@email.com';
-  var copyEmailBtn = document.getElementById('copyEmailBtn');
-  var emailEl = document.getElementById('emailText');
-  if (copyEmailBtn && emailEl) {
-    copyEmailBtn.addEventListener('click', function () {
-      var emailText = emailEl.textContent.trim();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(emailText).then(function () {
-          copyEmailBtn.textContent = 'COPIED';
-          setTimeout(function () { copyEmailBtn.textContent = 'COPY'; }, 2000);
-        });
-        return;
-      }
-      var temp = document.createElement('input');
-      temp.value = emailText;
-      document.body.appendChild(temp);
-      temp.select();
-      try { document.execCommand('copy'); } catch (err) {}
-      document.body.removeChild(temp);
-      copyEmailBtn.textContent = 'COPIED';
-      setTimeout(function () { copyEmailBtn.textContent = 'COPY'; }, 2000);
-    });
-  }
+  var TO = 'jr.ramirez.dev01@gmail.com';
 
   var contactForm = document.getElementById('contactForm');
   var formConfirmation = document.getElementById('formConfirmation');
