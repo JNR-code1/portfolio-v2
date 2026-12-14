@@ -30,8 +30,12 @@
     card.setAttribute('aria-label', isFlipped ? 'Flip profile card back to portrait' : 'Flip profile card to view full details');
   }
 
-  card.addEventListener('click', flipCard);
+  card.addEventListener('click', function (e) {
+    if (e.target.closest('a, button')) return;
+    flipCard();
+  });
   card.addEventListener('keydown', function (e) {
+    if (e.target !== card) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       flipCard();
