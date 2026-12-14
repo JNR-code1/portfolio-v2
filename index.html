@@ -667,13 +667,17 @@
 
         <div class="lg:col-span-7">
           <div class="rounded-2xl border border-gray-200 dark:border-zinc-800 bg-surface dark:bg-zinc-900 p-6 sm:p-8">
-            <form id="contactForm" class="space-y-5">
+            <form id="contactForm" class="space-y-5" action="https://formsubmit.co/jr.ramirez.dev01@gmail.com" method="POST" enctype="multipart/form-data">
+              <input type="hidden" name="_subject" value="New portfolio project inquiry" />
+              <input type="hidden" name="_template" value="table" />
+              <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" />
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label for="clientName" class="block font-mono text-xs uppercase tracking-wider text-techgray mb-2">01. YOUR NAME *</label>
                   <input
                     type="text"
                     id="clientName"
+                    name="name"
                     required
                     placeholder="Jane Dela Cruz"
                     class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 focus:outline-none focus:border-obsidian dark:focus:border-white text-sm transition-colors"
@@ -684,6 +688,7 @@
                   <input
                     type="email"
                     id="clientEmail"
+                    name="email"
                     required
                     placeholder="you@example.com"
                     class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 focus:outline-none focus:border-obsidian dark:focus:border-white text-sm transition-colors"
@@ -725,11 +730,24 @@
                 <label for="projectDetails" class="block font-mono text-xs uppercase tracking-wider text-techgray mb-2">04. PROJECT DETAILS *</label>
                 <textarea
                   id="projectDetails"
+                  name="message"
                   rows="4"
                   required
                   placeholder="Tell me about your goals, timeline, and deliverables..."
                   class="w-full px-4 py-3 rounded-xl bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800 focus:outline-none focus:border-obsidian dark:focus:border-white text-sm transition-colors resize-none"
                 ></textarea>
+              </div>
+
+              <div>
+                <label for="projectFile" class="block font-mono text-xs uppercase tracking-wider text-techgray mb-2">05. ATTACH A FILE <span class="normal-case tracking-normal">(OPTIONAL)</span></label>
+                <input
+                  type="file"
+                  id="projectFile"
+                  name="attachment"
+                  class="block w-full text-sm text-gray-500 dark:text-gray-400 file:mr-4 file:rounded-lg file:border file:border-gray-200 dark:file:border-zinc-700 file:bg-white dark:file:bg-zinc-950 file:px-4 file:py-2.5 file:font-mono file:text-xs file:font-bold file:uppercase file:text-obsidian dark:file:text-white hover:file:opacity-80"
+                />
+                <p class="mt-2 text-xs text-techgray">Optional attachment. Total file size must be 10 MB or less.</p>
+                <p id="projectFileError" class="hidden mt-2 text-xs text-red-500" role="alert">Please choose a file smaller than 10 MB.</p>
               </div>
 
               <button
@@ -743,13 +761,6 @@
               </button>
             </form>
 
-            <div id="formConfirmation" class="hidden mt-5 p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300 font-mono text-xs">
-              <div class="flex items-center justify-between">
-                <span class="font-bold uppercase">&check; READY TO SEND</span>
-                <button type="button" id="resetFormBtn" class="underline uppercase">Send Another</button>
-              </div>
-              <p id="confirmationSummary" class="mt-1.5 opacity-90"></p>
-            </div>
           </div>
         </div>
 

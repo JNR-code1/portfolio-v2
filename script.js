@@ -536,38 +536,25 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   render();
 })();
 
-// Contact Form
+// Contact form upload size guard (FormSubmit's documented total file limit is 10 MB).
 (function () {
-  var TO = 'jr.ramirez.dev01@gmail.com';
-
   var contactForm = document.getElementById('contactForm');
-  var formConfirmation = document.getElementById('formConfirmation');
-  var confirmationSummary = document.getElementById('confirmationSummary');
-  var resetFormBtn = document.getElementById('resetFormBtn');
-  if (!contactForm || !formConfirmation || !confirmationSummary) return;
+  var fileInput = document.getElementById('projectFile');
+  var fileError = document.getElementById('projectFileError');
+  if (!contactForm || !fileInput || !fileError) return;
 
   contactForm.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = document.getElementById('clientName').value.trim();
-    var email = document.getElementById('clientEmail').value.trim();
-    var details = document.getElementById('projectDetails').value.trim();
-    var serviceInput = document.querySelector('input[name="service"]:checked');
-    var service = serviceInput ? serviceInput.value : 'Project Inquiry';
-
-    confirmationSummary.textContent = 'Thanks, ' + name + '! Opening your email app for "' + service + '".';
-    contactForm.classList.add('hidden');
-    formConfirmation.classList.remove('hidden');
-
-    var subject = service + ' inquiry from ' + name;
-    var body = details + '\n\nService: ' + service + '\nFrom: ' + name + ' (' + email + ')';
-    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var hasOversizedFile = Array.prototype.some.call(fileInput.files, function (file) {
+      return file.size > 10 * 1024 * 1024;
+    });
+    fileError.classList.toggle('hidden', !hasOversizedFile);
+    if (hasOversizedFile) e.preventDefault();
   });
 
-  if (resetFormBtn) {
-    resetFormBtn.addEventListener('click', function () {
-      contactForm.reset();
-      formConfirmation.classList.add('hidden');
-      contactForm.classList.remove('hidden');
+  fileInput.addEventListener('change', function () {
+    var hasOversizedFile = Array.prototype.some.call(fileInput.files, function (file) {
+      return file.size > 10 * 1024 * 1024;
     });
-  }
+    fileError.classList.toggle('hidden', !hasOversizedFile);
+  });
 })();
