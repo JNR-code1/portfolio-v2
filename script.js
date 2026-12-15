@@ -7,6 +7,21 @@
     return;
   }
   var dismissed = false;
+  var bar = document.getElementById('intro-splash-bar');
+  var percent = document.getElementById('intro-splash-percent');
+  var steps = splash.querySelectorAll('[data-splash-step]');
+  var started = performance.now();
+  var duration = 1900;
+  function updateProgress(now) {
+    if (dismissed) return;
+    var progress = Math.min(100, Math.round(((now - started) / duration) * 100));
+    if (bar) bar.style.width = progress + '%';
+    if (percent) percent.textContent = progress + '%';
+    var activeStep = progress < 38 ? 0 : progress < 78 ? 1 : 2;
+    steps.forEach(function (step, index) { step.classList.toggle('is-active', index === activeStep); });
+    if (progress < 100) requestAnimationFrame(updateProgress);
+  }
+  requestAnimationFrame(updateProgress);
   function dismiss() {
     if (dismissed) return;
     dismissed = true;
@@ -15,7 +30,7 @@
       if (splash.parentNode) splash.parentNode.removeChild(splash);
     }, 500);
   }
-  setTimeout(dismiss, 1000);
+  setTimeout(dismiss, duration + 180);
   splash.addEventListener('click', dismiss);
 })();
 

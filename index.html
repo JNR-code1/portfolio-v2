@@ -39,15 +39,41 @@
       }
     };
   </script>
-  <link rel="stylesheet" href="styles.css?v=certificate-viewer" />
+  <link rel="stylesheet" href="styles.css?v=one-time-scroll-reveal" />
 </head>
 <body class="font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
 
   <!-- INTRO SPLASH -->
   <div class="intro-splash" id="intro-splash" aria-hidden="true">
-    <div class="intro-splash__inner">
-      <img class="intro-splash__logo" src="assets/logo-jnr.png" alt="JNR" />
-      <span class="intro-splash__bar"></span>
+    <div class="intro-splash__frame" aria-hidden="true">
+      <div class="intro-splash__topline"><span class="intro-splash__brand">JNR PORTFOLIO <b>v1.0.0</b></span><span class="intro-splash__signal"><i></i><i></i><i></i><i></i><i></i><b></b></span></div>
+      <div class="intro-splash__corner intro-splash__corner--tl"></div>
+      <div class="intro-splash__corner intro-splash__corner--br"></div>
+      <div class="intro-splash__dots intro-splash__dots--left"></div>
+      <div class="intro-splash__dots intro-splash__dots--right"></div>
+      <svg class="intro-splash__traces" viewBox="0 0 1440 900" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <g class="intro-splash__trace-group" fill="none">
+          <path style="--trace-delay:.05s" d="M0 164H258L340 82H525L592 165H650L700 325" />
+          <path style="--trace-delay:.18s" d="M0 376H386L448 314H530L612 376H680" />
+          <path style="--trace-delay:.3s" d="M0 636H250L340 546H520L584 482H678L704 408" />
+          <path style="--trace-delay:.12s" d="M1440 150H1182L1100 68H915L848 151H790L740 325" />
+          <path style="--trace-delay:.24s" d="M1440 376H1054L992 314H910L828 376H760" />
+          <path style="--trace-delay:.36s" d="M1440 646H1190L1100 556H920L856 492H820L736 408" />
+          <path class="intro-splash__trace-pulse" d="M0 376H386L448 314H530L612 376H680" />
+          <path class="intro-splash__trace-pulse" d="M1440 376H1054L992 314H910L828 376H760" />
+        </g>
+      </svg>
+      <div class="intro-splash__content">
+        <div class="intro-splash__mark">
+          <span class="intro-splash__cross intro-splash__cross--left"></span>
+          <img class="intro-splash__logo" src="assets/logo-jnr.png" alt="JNR" />
+          <span class="intro-splash__cross intro-splash__cross--right"></span>
+        </div>
+        <p class="intro-splash__title">INITIALIZING PORTFOLIO<span class="intro-splash__ellipsis">...</span></p>
+        <div class="intro-splash__progress-row"><div class="intro-splash__track"><span class="intro-splash__bar" id="intro-splash-bar"></span></div><span class="intro-splash__percent" id="intro-splash-percent">0%</span></div>
+        <div class="intro-splash__steps"><span class="is-active" data-splash-step="0">LOADING ASSETS</span><i></i><span data-splash-step="1">PREPARING INTERFACE</span><i></i><span data-splash-step="2">ALMOST THERE...</span></div>
+      </div>
+      <p class="intro-splash__footnote">TURNING IDEAS —<br />INTO DIGITAL EXPERIENCES.</p>
     </div>
   </div>
 
@@ -926,6 +952,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=certificate-viewer"></script>
+  <script src="script.js?v=one-time-scroll-reveal"></script>
 </body>
 </html>

@@ -41,52 +41,66 @@ html.dark .brand-logo {
   position: fixed;
   inset: 0;
   z-index: 999;
-  display: grid;
-  place-items: center;
-  background-color: var(--bg-primary);
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  display: grid; place-items: center; overflow: hidden;
+  color: #f4f4f5; background: #030303;
+  font-family: 'JetBrains Mono', monospace;
+  transition: opacity 0.55s ease, visibility 0.55s ease;
 }
 .intro-splash.is-done {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-.intro-splash__inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 18px;
-  animation: fadeUp 0.5s ease both;
-  transition: transform 0.45s ease;
-}
-.intro-splash.is-done .intro-splash__inner {
-  transform: scale(1.05);
-}
-.intro-splash__logo {
-  width: clamp(120px, 22vw, 175px);
-  height: auto;
-}
-html.dark .intro-splash__logo {
-  filter: invert(1);
-}
-.intro-splash__bar {
-  position: relative;
-  width: 130px;
-  height: 3px;
-  overflow: hidden;
-  background: var(--border-color);
-}
-.intro-splash__bar::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  transform-origin: left center;
-  background: var(--text-primary);
-  animation: splashBar 1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-@keyframes splashBar {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+.intro-splash__frame { position: relative; width: 100%; height: 100%; min-height: 390px; }
+.intro-splash__topline { position: absolute; top: 4%; left: 3.6%; display:flex; align-items:center; gap: 14px; color:#858585; font-size:10px; letter-spacing:.17em; }
+.intro-splash__topline::before { content:""; width:1px; height:40px; background:#d4d4d4; }
+.intro-splash__brand { display:grid; gap:3px; }
+.intro-splash__brand b { font-weight:400; color:#626262; }
+.intro-splash__signal { position:absolute; top:4%; right:0; display:flex; align-items:center; gap:5px; }
+.intro-splash__signal i { width:11px; height:4px; background:#333; transform:skewX(-40deg); }
+.intro-splash__signal b { width: clamp(45px,6vw,85px); height:3px; margin-left:6px; background:#f5f5f5; box-shadow:0 0 10px #fff; }
+.intro-splash__corner { position:absolute; width:40%; height:18%; opacity:.7; pointer-events:none; }
+.intro-splash__corner--tl { top:0; left:0; border-top:1px solid transparent; background:linear-gradient(135deg,transparent 0 15%,#737373 15.2% 15.35%,transparent 15.5%) top left/100% 100% no-repeat; }
+.intro-splash__corner--br { right:0; bottom:0; background:linear-gradient(315deg,transparent 0 15%,#737373 15.2% 15.35%,transparent 15.5%) top left/100% 100% no-repeat; }
+.intro-splash__dots { position:absolute; width:84px; height:64px; opacity:.36; background-image:radial-gradient(#a0a0a0 1px,transparent 1px); background-size:14px 14px; }
+.intro-splash__dots--left { top:27%; left:2.4%; }
+.intro-splash__dots--right { right:2.4%; bottom:35%; }
+.intro-splash__traces { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.intro-splash__trace-group { stroke:rgba(190,190,190,.48); stroke-width:1.15; vector-effect:non-scaling-stroke; }
+.intro-splash__trace-group path { stroke-dasharray:1100; stroke-dashoffset:1100; animation:splashTraceBuild 1.25s cubic-bezier(.2,.7,.2,1) var(--trace-delay,0s) forwards; }
+.intro-splash__trace-group .intro-splash__trace-pulse { stroke:#f6f6f6; stroke-width:2; stroke-dasharray:44 1056; stroke-dashoffset:1100; opacity:0; filter:drop-shadow(0 0 5px rgba(255,255,255,.9)); animation:splashTracePulse 1.15s ease-out .92s forwards; }
+@keyframes splashTraceBuild { to { stroke-dashoffset:0; } }
+@keyframes splashTracePulse { 0% { stroke-dashoffset:1100; opacity:0; } 15% { opacity:1; } 100% { stroke-dashoffset:0; opacity:0; } }
+.intro-splash__content { position:absolute; top:50%; left:50%; width:min(680px,78vw); transform:translate(-50%,-50%); text-align:center; }
+.intro-splash__mark { position:relative; display:grid; place-items:center; min-height:clamp(120px,22vw,250px); margin-bottom:30px; isolation:isolate; }
+.intro-splash__mark::before { content:""; position:absolute; z-index:-1; width:clamp(150px,24vw,270px); aspect-ratio:1; border:1px solid rgba(255,255,255,.14); border-radius:50%; box-shadow:0 0 0 28px rgba(255,255,255,.012),0 0 65px rgba(255,255,255,.1); }
+.intro-splash__mark::after { content:""; position:absolute; z-index:-1; left:-22vw; right:-22vw; top:50%; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent); box-shadow:0 0 26px rgba(255,255,255,.24); }
+.intro-splash__cross { position:absolute; top:50%; width:1px; height:1px; background:#ddd; box-shadow:0 0 0 5px transparent; }
+.intro-splash__cross::before,.intro-splash__cross::after { content:""; position:absolute; background:#aaa; }
+.intro-splash__cross::before { width:11px; height:1px; left:-5px; top:0; }.intro-splash__cross::after { width:1px; height:11px; left:0; top:-5px; }
+.intro-splash__cross--left { left:0; }.intro-splash__cross--right { right:0; }
+.intro-splash__logo { width:clamp(155px,28vw,320px); height:auto; max-height:220px; object-fit:contain; filter:invert(1) drop-shadow(0 0 20px rgba(255,255,255,.24)); clip-path:inset(100% 0 0); animation:splashLogoIn .8s ease both, splashFlicker 4s 1s infinite, splashLogoBuild 1.45s cubic-bezier(.2,.7,.2,1) .12s forwards; }
+.intro-splash__title { margin:0 0 14px; font-size:clamp(12px,1.4vw,16px); letter-spacing:.22em; }
+.intro-splash__ellipsis { animation:splashEllipsis 1s steps(4,end) infinite; }
+.intro-splash__progress-row { display:flex; align-items:center; gap:22px; width:min(550px,100%); margin:auto; }
+.intro-splash__track { height:11px; flex:1; padding:2px; border:1px solid #4b4b4b; background:#080808; }
+.intro-splash__bar { display:block; width:0; height:100%; background:#f5f5f5; box-shadow:0 0 13px rgba(255,255,255,.85); transition:width .12s linear; }
+.intro-splash__percent { min-width:40px; text-align:left; font-size:15px; letter-spacing:.1em; }
+.intro-splash__steps { display:flex; align-items:center; justify-content:center; gap:clamp(8px,2vw,24px); margin-top:58px; color:#666; font-size:clamp(7px,.75vw,9px); letter-spacing:.12em; white-space:nowrap; }
+.intro-splash__steps span { transition:color .25s ease,text-shadow .25s ease; }.intro-splash__steps span.is-active { color:#eee; text-shadow:0 0 8px #fff; }
+.intro-splash__steps i { height:10px; width:1px; background:#686868; }
+.intro-splash__footnote { position:absolute; right:4%; bottom:3%; margin:0; color:#696969; text-align:right; font-size:8px; line-height:1.8; letter-spacing:.1em; }
+@keyframes splashLogoIn { from { opacity:0; transform:translateY(12px) scale(.94); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes splashLogoBuild { to { clip-path:inset(0); } }
+@keyframes splashFlicker { 0%,92%,100% { opacity:1; } 94% { opacity:.78; } 96% { opacity:.96; } }
+@keyframes splashEllipsis { 0% { opacity:.25; } 75%,100% { opacity:1; } }
+@media (max-width:600px) {
+  .intro-splash__content { width:84vw; }
+  .intro-splash__steps { margin-top:40px; gap:7px; letter-spacing:.04em; }
+  .intro-splash__steps i { height:8px; }
+  .intro-splash__progress-row { gap:12px; }
+  .intro-splash__dots { transform:scale(.7); }
+  .intro-splash__footnote { font-size:7px; }
 }
 
 /* Subtle Fixed Circuit Board SVG Pattern Overlay */
