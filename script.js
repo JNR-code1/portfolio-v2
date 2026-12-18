@@ -556,9 +556,15 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   var contactForm = document.getElementById('contactForm');
   var fileInput = document.getElementById('projectFile');
   var fileError = document.getElementById('projectFileError');
+  var returnInput = document.getElementById('contactReturn');
   if (!contactForm || !fileInput || !fileError) return;
 
   contactForm.addEventListener('submit', function (e) {
+    if (returnInput) {
+      var returnUrl = new URL(window.location.href);
+      returnUrl.hash = 'contact';
+      returnInput.value = returnUrl.href;
+    }
     var hasOversizedFile = Array.prototype.some.call(fileInput.files, function (file) {
       return file.size > 10 * 1024 * 1024;
     });
