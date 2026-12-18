@@ -559,50 +559,53 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
   var status = document.getElementById('contactFormStatus');
   if (!contactForm || !fileInput || !fileError) return;
 
+  function showStatus(message, type) {
+    if (!status) return;
+    status.className = type === 'success'
+      ? 'rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-200'
+      : type === 'error'
+        ? 'rounded-xl border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300'
+        : 'rounded-xl border border-gray-200 dark:border-zinc-700 px-4 py-3 text-sm text-techgray';
+    status.textContent = message;
+  }
+
   contactForm.addEventListener('submit', async function (e) {
     e.preventDefault();
     var hasOversizedFile = Array.prototype.some.call(fileInput.files, function (file) {
       return file.size > 10 * 1024 * 1024;
     });
     fileError.classList.toggle('hidden', !hasOversizedFile);
-    if (hasOversizedFile) return;
+    if (hasOversizedFile) {
+      e.preventDefault();
+      return;
+    }
 
     var submitButton = contactForm.querySelector('button[type="submit"]');
     var submitLabel = submitButton && submitButton.querySelector('span');
     if (submitButton) submitButton.disabled = true;
     if (submitLabel) submitLabel.textContent = 'SENDING...';
-    if (status) {
-      status.className = 'rounded-xl border border-gray-200 dark:border-zinc-700 px-4 py-3 text-sm text-techgray';
-      status.textContent = 'Sending your message...';
-    }
+    showStatus('Sending your message...', 'pending');
 
+    var slowNotice = setTimeout(function () {
+      showStatus('Still sending. Please wait and do not submit again.', 'pending');
+    }, 8000);
     try {
       var response = await fetch('https://formsubmit.co/ajax/jeanramirez.dev@gmail.com', {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
         body: new FormData(contactForm)
       });
-      var result;
-      try {
-        result = await response.json();
-      } catch (parseError) {
-        throw new Error('The mail service returned an unreadable response. Please try again.');
-      }
+      var result = await response.json();
       if (!response.ok || (result.success !== 'true' && result.success !== true)) {
         throw new Error(result.message || 'Your message could not be sent. Please try again.');
       }
-      if (status) {
-        status.className = 'rounded-xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 px-4 py-3 text-sm text-emerald-800 dark:text-emerald-200';
-        status.textContent = 'Message sent successfully. Thanks for reaching out!';
-      }
+      showStatus('Message sent successfully. Thanks for reaching out!', 'success');
       contactForm.reset();
       fileError.classList.add('hidden');
     } catch (error) {
-      if (status) {
-        status.className = 'rounded-xl border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300';
-        status.textContent = error.message || 'Something went wrong while sending. Please try again.';
-      }
+      showStatus(error.message || 'Something went wrong while sending. Please try again.', 'error');
     } finally {
+      clearTimeout(slowNotice);
       if (submitButton) submitButton.disabled = false;
       if (submitLabel) submitLabel.textContent = 'TRANSMIT MESSAGE';
     }
